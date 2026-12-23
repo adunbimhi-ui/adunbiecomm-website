@@ -1,0 +1,1882 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<meta name="description" content="AdunbiEcomm: Daniel helps local businesses get found on Google Search and Google Maps, and named in AI answers like ChatGPT, Gemini and Perplexity. Audit first, plain English, no fake proof. Core work: Google SEO, local SEO, AEO, GEO and LLM SEO." />
+<link rel="icon" type="image/png" href="assets/favicon.png" />
+<link rel="apple-touch-icon" href="assets/favicon.png" />
+<title>AdunbiEcomm | Google SEO, AEO, GEO &amp; LLM SEO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#efefea; --paper:#ffffff; --ink:#101014; --ink-2:#3c3c42; --muted:#6b6b72;
+    --line:#d8d8d0; --line-dark:#2a2a30;
+    --blue:#1e3cff; --blue-deep:#0a1e8f; --navy:#0b1026; --black:#111113;
+    --yellow:#ffc914; --yellow-soft:#ffe58a;
+    --radius:24px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation:none!important;transition:none!important}
+  }
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:17px;line-height:1.55;letter-spacing:-.01em;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4{margin:0;font-weight:500;letter-spacing:-.035em;line-height:1.02}
+  p{margin:0}
+  a{color:var(--blue)}
+  img{max-width:100%;height:auto;display:block}
+  img.photo{filter:grayscale(.06) saturate(.86) contrast(1.04) brightness(1.05)}
+  button{font:inherit;cursor:pointer;background:none;border:0;color:inherit}
+  :focus-visible{outline:3px solid var(--yellow);outline-offset:3px;border-radius:6px}
+  .wrap{width:min(1360px,100% - 56px);margin-inline:auto}
+  @media (max-width:640px){ .wrap{width:calc(100% - 36px)} }
+  .mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:12.5px;font-weight:500;letter-spacing:.06em;text-transform:uppercase}
+  .label{display:inline-flex;align-items:center;gap:9px;font-family:"IBM Plex Mono",monospace;font-size:12.5px;font-weight:500;letter-spacing:.08em;text-transform:uppercase}
+  .label::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--blue);flex:none}
+  .label.on-dark{color:#fff}
+  .label.on-dark::before{background:var(--yellow)}
+  .label.on-blue{color:#fff}
+  .label.on-blue::before{background:var(--yellow)}
+  .sq{display:inline-block;width:.16em;height:.16em;background:var(--yellow);margin-left:.14em;vertical-align:baseline}
+  .sq.blue{background:var(--blue)}
+
+  /* ---------- header ---------- */
+  header.site{position:sticky;top:0;z-index:60;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+  .bar{display:flex;align-items:center;gap:20px;min-height:84px;position:relative}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);margin-right:auto;padding:8px 0}
+  .brand-icon{height:48px;width:auto;flex:none}
+  @media (max-width:640px){ .brand-icon{height:42px} }
+  .brand-name{font-weight:700;font-size:23px;letter-spacing:-.045em;line-height:1;color:var(--blue-deep)}
+  .brand-name span{color:#dd9500}
+  nav.main{
+    position:absolute;left:50%;transform:translateX(-50%);
+    display:flex;align-items:center;gap:2px;background:var(--paper);
+    border-radius:999px;padding:6px;box-shadow:0 1px 0 rgba(16,16,20,.04);
+  }
+  nav.main a{
+    text-decoration:none;color:var(--ink-2);font-weight:500;font-size:15.5px;
+    padding:10px 18px;border-radius:999px;min-height:42px;display:inline-flex;align-items:center;white-space:nowrap;
+    transition:background .15s,color .15s;
+  }
+  nav.main a:hover{color:var(--ink)}
+  nav.main a[aria-current="page"]{background:#e9e9e2;color:var(--ink)}
+  .burger{display:none;width:46px;height:46px;border-radius:50%;background:var(--paper);place-items:center;flex:none}
+  .burger svg{width:21px;height:21px}
+  @media (max-width:1060px){
+    nav.main{
+      display:none;left:0;right:0;top:calc(100% + 6px);transform:none;
+      flex-direction:column;align-items:stretch;gap:4px;padding:10px;border-radius:22px;
+      box-shadow:0 24px 50px rgba(16,16,20,.16);
+    }
+    nav.main.open{display:flex}
+    nav.main a{justify-content:flex-start;padding:14px 18px;font-size:17px}
+    .burger{display:grid}
+    .bar .btn{display:none}
+  }
+
+  /* ---------- pill buttons with arrow chip ---------- */
+  .btn{
+    display:inline-flex;align-items:center;gap:16px;
+    min-height:56px;padding:8px 8px 8px 26px;border-radius:999px;
+    font-weight:500;font-size:16.5px;letter-spacing:-.02em;text-decoration:none;line-height:1.15;
+    transition:background .18s,color .18s,box-shadow .18s;white-space:nowrap;
+  }
+  .btn .chip{
+    width:40px;height:40px;border-radius:50%;flex:none;display:grid;place-items:center;
+    transition:transform .18s;
+  }
+  .btn .chip svg{width:17px;height:17px}
+  .btn:hover .chip{transform:translate(2px,-2px)}
+  .btn:active{transform:scale(.985)}
+  .btn-blue{background:var(--blue);color:#fff}
+  .btn-blue .chip{background:#fff;color:var(--blue)}
+  .btn-blue:hover{background:var(--blue-deep)}
+  .btn-black{background:var(--black);color:#fff}
+  .btn-black .chip{background:#fff;color:var(--black)}
+  .btn-black:hover{background:#000}
+  .btn-yellow{background:var(--yellow);color:#1c1600}
+  .btn-yellow .chip{background:var(--black);color:var(--yellow)}
+  .btn-yellow:hover{filter:brightness(1.05)}
+  .btn-outline{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px #b9b9b0}
+  .btn-outline .chip{background:var(--black);color:#fff}
+  .btn-outline:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}
+  .btn-white{background:#fff;color:var(--ink)}
+  .btn-white .chip{background:var(--black);color:#fff}
+  .btn-white:hover{background:var(--yellow-soft)}
+  .btn-outline-light{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.4)}
+  .btn-outline-light .chip{background:var(--yellow);color:#1c1600}
+  .btn-outline-light:hover{box-shadow:inset 0 0 0 1.5px #fff}
+
+  /* ---------- pages / reveal ---------- */
+  .page{display:none}
+  .page.active{display:block}
+  .reveal{opacity:1;transform:none}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion: reduce){ .reveal{opacity:1;transform:none} }
+
+  /* ---------- hero ---------- */
+  .meta-row{
+    display:flex;justify-content:space-between;align-items:center;gap:18px;
+    padding:26px 0 22px;border-bottom:1px solid var(--line);
+  }
+  .meta-row .mid{color:var(--muted)}
+  .meta-row .avail{display:inline-flex;align-items:center;gap:9px}
+  .meta-row .avail::before{content:"";width:8px;height:8px;border-radius:50%;background:#1db954;flex:none}
+  @media (max-width:900px){ .meta-row .mid{display:none} }
+  @media (max-width:560px){ .meta-row{flex-wrap:wrap;padding:20px 0 18px} }
+  .hero{padding:56px 0 64px}
+  @media (max-width:700px){ .hero{padding:36px 0 44px} }
+  .hero h1{font-size:clamp(54px,9.2vw,138px);font-weight:500;letter-spacing:-.045em;line-height:.98}
+  .hero h1 .line{display:block}
+  .hero h1 .pill-img{
+    display:inline-block;height:.8em;width:2.05em;border-radius:999px;overflow:hidden;
+    vertical-align:-.1em;margin-right:.14em;background:var(--blue);
+  }
+  .hero h1 .pill-img img{width:100%;height:100%;object-fit:cover;object-position:46% 97%}
+  .hero-under{display:grid;grid-template-columns:minmax(0,620px) 1fr;gap:40px;margin-top:52px;align-items:end}
+  @media (max-width:820px){ .hero-under{grid-template-columns:1fr;margin-top:36px;gap:28px} }
+  .hero .lede{font-size:19.5px;color:var(--ink-2);line-height:1.5}
+  .hero .lede strong{color:var(--ink);font-weight:600}
+  .hero-ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+  .hero-note{justify-self:end;text-align:right;color:var(--muted);max-width:300px;line-height:1.9}
+  @media (max-width:820px){ .hero-note{justify-self:start;text-align:left} }
+
+  /* ---------- bento ---------- */
+  .bento{display:grid;grid-template-columns:2.05fr 1fr;gap:18px;padding-bottom:110px}
+  @media (max-width:900px){ .bento{grid-template-columns:1fr;padding-bottom:72px} }
+  .bento-main{position:relative;border-radius:var(--radius);overflow:hidden;background:var(--blue-deep);min-height:520px}
+  @media (max-width:900px){ .bento-main{min-height:300px} }
+  .bento-main img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:54% 40%}
+  @media (max-width:900px){ .bento-main img{object-position:66% 42%} }
+  .bento-main .glass{
+    position:absolute;left:22px;bottom:22px;display:inline-flex;align-items:center;gap:12px;
+    background:rgba(16,16,20,.42);color:#fff;border:1px solid rgba(255,255,255,.35);
+    border-radius:999px;padding:8px 22px 8px 8px;font-size:15.5px;font-weight:500;backdrop-filter:blur(8px);
+  }
+  .bento-main .glass .dot{width:38px;height:38px;border-radius:50%;background:var(--yellow);color:#1c1600;display:grid;place-items:center;flex:none}
+  .bento-main .glass .dot svg{width:17px;height:17px}
+  .bento-main .corner{position:absolute;right:26px;bottom:30px;color:#fff}
+  @media (max-width:560px){ .bento-main .corner{display:none} .bento-main .glass{left:14px;bottom:14px;font-size:14px} }
+  .bento-side{display:grid;grid-template-rows:1fr 1fr;gap:18px}
+  @media (max-width:900px){ .bento-side{grid-template-rows:none} }
+  .bento-blue{
+    background:var(--blue);color:#fff;border-radius:var(--radius);padding:30px 32px;
+    display:flex;flex-direction:column;position:relative;overflow:hidden;min-height:250px;
+  }
+  .bento-blue .top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+  .bento-blue .big{font-size:clamp(76px,7vw,112px);font-weight:500;letter-spacing:-.05em;line-height:.95;margin-top:auto}
+  .bento-blue .big em{font-style:normal;color:var(--yellow)}
+  .bento-blue p{font-size:16.5px;color:#dbe2ff;max-width:340px;margin-top:12px;line-height:1.45}
+  .circle-arrow{
+    width:56px;height:56px;border-radius:50%;flex:none;display:grid;place-items:center;
+    border:1.5px solid var(--line);color:var(--ink);transition:background .18s,color .18s,border-color .18s,transform .18s;
+  }
+  .circle-arrow svg{width:20px;height:20px}
+  .circle-arrow:hover{background:var(--blue);border-color:var(--blue);color:#fff;transform:translate(2px,-2px)}
+  .circle-arrow.on-blue{border-color:rgba(255,255,255,.55);color:#fff}
+  .circle-arrow.on-blue:hover{background:var(--yellow);border-color:var(--yellow);color:#1c1600}
+  .bento-img{border-radius:var(--radius);overflow:hidden;min-height:250px;aspect-ratio:12/7;background:#dfe6ff}
+  .bento-img img{width:100%;height:100%;object-fit:cover;object-position:38% 60%}
+  @media (max-width:900px){ .bento-img{min-height:0;aspect-ratio:16/10} }
+
+  /* ---------- sections ---------- */
+  .section{padding:104px 0}
+  @media (max-width:760px){ .section{padding:68px 0} }
+  .sec-head{display:grid;grid-template-columns:1.5fr 1fr;gap:36px;align-items:end;margin-bottom:60px}
+  @media (max-width:860px){ .sec-head{grid-template-columns:1fr;margin-bottom:42px;gap:22px} }
+  .sec-head h2{font-size:clamp(40px,5.2vw,72px);margin-top:22px;max-width:820px}
+  .sec-head .side{color:var(--muted);font-size:18px;line-height:1.55;max-width:430px;justify-self:end}
+  @media (max-width:860px){ .sec-head .side{justify-self:start} }
+  .sec-head .side .btn{margin-top:24px}
+
+  /* ---------- about / statement ---------- */
+  .about-grid{display:grid;grid-template-columns:.85fr 1.6fr;gap:64px;align-items:start}
+  @media (max-width:900px){ .about-grid{grid-template-columns:1fr;gap:36px} }
+  .about-photo{border-radius:var(--radius);overflow:hidden;background:#dfe6ff;aspect-ratio:4/3}
+  .about-photo img{width:100%;height:100%;object-fit:cover;object-position:58% 50%}
+  .about-cap{display:flex;justify-content:space-between;gap:16px;padding-top:16px;align-items:baseline}
+  .about-cap b{font-weight:500;font-size:17px;letter-spacing:-.02em}
+  .about-cap span{color:var(--muted)}
+  .statement{font-size:clamp(30px,3.9vw,54px);font-weight:500;letter-spacing:-.035em;line-height:1.14}
+  .statement .fade{color:#b9b9b0}
+  .about-copy .btn{margin-top:40px}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin:0 0 96px}
+  @media (max-width:900px){ .stats{grid-template-columns:repeat(2,1fr);margin-bottom:72px} }
+  @media (max-width:560px){ .stats{gap:12px;margin-bottom:60px} }
+  .stat{
+    position:relative;overflow:hidden;background:var(--paper);border:1px solid rgba(16,16,20,.05);
+    border-radius:24px;padding:42px 22px 36px;text-align:center;
+    box-shadow:0 2px 6px rgba(16,16,20,.04),0 18px 40px rgba(16,16,20,.06),inset 0 1px 0 #fff;
+    transition:transform .55s cubic-bezier(.22,1.36,.36,1),box-shadow .5s cubic-bezier(.22,.61,.21,1);
+  }
+  .stat::before{
+    content:"";position:absolute;top:0;left:50%;width:44px;height:5px;border-radius:0 0 999px 999px;
+    background:var(--yellow);transform:translateX(-50%);
+  }
+  @media (max-width:560px){ .stat{padding:34px 14px 28px;border-radius:20px} }
+  @media (hover:hover) and (pointer:fine){
+    .stat:hover{transform:translateY(-7px) scale(1.012);box-shadow:0 30px 60px rgba(16,16,20,.15),inset 0 1px 0 #fff}
+  }
+  .stat .n{font-size:clamp(44px,4.8vw,66px);font-weight:700;letter-spacing:-.05em;line-height:1;color:var(--blue-deep);font-variant-numeric:tabular-nums}
+  .stat .n em{font-style:normal;color:var(--blue)}
+  .stat p{color:var(--muted);font-size:16.5px;font-weight:500;margin-top:12px;line-height:1.4}
+  @media (max-width:560px){ .stat p{font-size:15px} }
+
+  /* ---------- dark section / problem cards ---------- */
+  .dark{background:var(--black);color:#fff}
+  .dark .sec-head .side{color:#a7a7ae}
+  .pain-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px 28px}
+  @media (max-width:820px){ .pain-grid{grid-template-columns:1fr} }
+  .pain{
+    border:1px solid var(--line-dark);border-radius:var(--radius);padding:34px;
+    display:flex;flex-direction:column;min-height:300px;background:#161619;
+  }
+  .pain:nth-child(even){transform:translateY(56px)}
+  @media (max-width:820px){ .pain:nth-child(even){transform:none} .pain{min-height:0} }
+  .pain .tag{
+    align-self:flex-start;background:#fff;color:var(--ink);border-radius:999px;
+    padding:7px 16px;font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+  }
+  .pain .tag.yellow{background:var(--yellow)}
+  .pain h3{font-size:clamp(28px,3vw,38px);margin-top:auto;padding-top:56px}
+  .pain p{color:#a7a7ae;font-size:16.5px;margin-top:12px;max-width:460px;line-height:1.55}
+  .pain .row{display:flex;justify-content:space-between;align-items:flex-end;gap:20px}
+  .pain .idx{color:#55555e}
+  .dark .after-grid{height:56px}
+  @media (max-width:820px){ .dark .after-grid{height:0} }
+
+  /* ---------- service rows ---------- */
+  .svc-list{border-top:1px solid var(--line)}
+  .svc-row{
+    display:grid;grid-template-columns:110px 1fr 300px 64px;gap:36px;align-items:center;
+    padding:44px 0;border-bottom:1px solid var(--line);text-align:left;width:100%;
+  }
+  .svc-row .num{font-family:"IBM Plex Mono",monospace;font-size:14px;color:var(--muted);align-self:start;padding-top:16px}
+  .svc-row h3{font-size:clamp(32px,3.8vw,52px);transition:color .18s}
+  .svc-row:hover h3{color:var(--blue)}
+  .svc-row .desc{color:var(--muted);font-size:17.5px;margin-top:14px;max-width:560px;line-height:1.55}
+  .tags{display:flex;flex-wrap:wrap;gap:9px;margin-top:22px}
+  .tags span{border:1px solid #c4c4ba;border-radius:999px;padding:8px 17px;font-size:14.5px;font-weight:500;color:var(--ink-2)}
+  .svc-row .thumb{display:block;border-radius:18px;overflow:hidden;background:#dfe6ff;aspect-ratio:4/3;align-self:center}
+  .svc-row .thumb img{width:100%;height:100%;object-fit:cover}
+  .svc-row .circle-arrow{width:60px;height:60px}
+  .svc-row:hover .circle-arrow{background:var(--blue);border-color:var(--blue);color:#fff}
+  @media (max-width:1020px){
+    .svc-row{grid-template-columns:64px 1fr 56px;gap:20px 22px;padding:36px 0;grid-auto-flow:dense}
+    .svc-row .thumb{grid-column:2/4;aspect-ratio:16/9;width:100%}
+  }
+  @media (max-width:560px){
+    .svc-row{grid-template-columns:1fr 52px;gap:16px}
+    .svc-row .num{grid-column:1/-1;padding-top:0}
+    .svc-row .thumb{grid-column:1/-1;aspect-ratio:16/10}
+    .svc-row .circle-arrow{width:52px;height:52px}
+  }
+
+  .also-note{
+    margin-top:26px;background:var(--paper);border-radius:20px;padding:22px 26px;
+    display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;justify-content:space-between;
+  }
+  .also-note p{color:var(--muted);font-size:15.5px;max-width:760px;line-height:1.55}
+  .also-note b{color:var(--ink);font-weight:600}
+  .also-note a{font-weight:600;white-space:nowrap}
+  .ecom-addon{
+    margin-top:56px;background:var(--paper);border-radius:var(--radius);padding:34px 36px;scroll-margin-top:110px;
+  }
+  .ecom-addon h2{font-size:clamp(26px,3vw,36px);margin-top:14px}
+  .ecom-addon p{color:var(--muted);font-size:16.5px;line-height:1.6;max-width:780px;margin-top:14px}
+  .ecom-addon .tags{margin-top:20px}
+  @media (max-width:560px){ .ecom-addon{padding:28px 24px} .also-note{padding:20px 22px} }
+
+  /* ---------- blue process ---------- */
+  .blue-sec{background:var(--blue);color:#fff}
+  .blue-sec .sec-head .side{color:#c9d4ff}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  @media (max-width:860px){ .steps{grid-template-columns:1fr} }
+  .step{
+    border:1px solid rgba(255,255,255,.4);border-radius:var(--radius);padding:36px 34px 40px;min-height:340px;
+    display:flex;flex-direction:column;
+  }
+  .step .n{font-size:clamp(64px,6vw,92px);font-weight:500;letter-spacing:-.05em;line-height:1}
+  .step h3{font-size:30px;margin-top:auto;padding-top:64px}
+  .step p{color:#c9d4ff;font-size:16px;margin-top:12px;line-height:1.55}
+  .step.first{background:#fff;color:var(--ink);border-color:#fff}
+  .step.first .n{color:var(--blue)}
+  .step.first p{color:var(--muted)}
+  @media (max-width:860px){ .step{min-height:0} .step h3{padding-top:36px} }
+
+  /* ---------- ways to work (pricing-style, no invented prices) ---------- */
+  .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}
+  @media (max-width:960px){ .plans{grid-template-columns:1fr} }
+  .plan{background:var(--paper);border-radius:28px;padding:38px 36px 42px;display:flex;flex-direction:column}
+  .plan.dark-card{background:var(--black);color:#fff}
+  .plan .plan-top{display:flex;justify-content:space-between;align-items:center;gap:14px}
+  .plan h3{font-size:30px}
+  .plan .badge{background:var(--yellow);color:#1c1600;border-radius:999px;padding:7px 14px;font-family:"IBM Plex Mono",monospace;font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;white-space:nowrap}
+  .plan .for{color:var(--muted);font-size:16px;margin-top:16px;line-height:1.55;min-height:74px}
+  .plan.dark-card .for{color:#a7a7ae}
+  @media (max-width:960px){ .plan .for{min-height:0} }
+  .plan .scope{font-size:clamp(34px,3.2vw,44px);font-weight:500;letter-spacing:-.04em;line-height:1.05;margin:8px 0 30px}
+  .plan .scope small{display:block;font-size:15px;letter-spacing:-.01em;color:var(--muted);margin-top:8px;font-weight:400}
+  .plan.dark-card .scope small{color:#a7a7ae}
+  .plan ul{list-style:none;margin:30px 0 0;padding:28px 0 0;border-top:1px solid var(--line);display:grid;gap:15px}
+  .plan.dark-card ul{border-top-color:var(--line-dark)}
+  .plan li{display:flex;gap:13px;align-items:flex-start;font-size:16px;line-height:1.45}
+  .plan li .tick{width:24px;height:24px;border-radius:50%;background:#e3e8ff;color:var(--blue);flex:none;display:grid;place-items:center;margin-top:1px}
+  .plan.dark-card li .tick{background:var(--blue);color:#fff}
+  .plan li .tick svg{width:12px;height:12px}
+  .plans-note{text-align:center;color:var(--muted);font-size:15.5px;margin-top:36px}
+  .plans-note a{font-weight:600}
+
+  /* ---------- faq ---------- */
+  .faq-sec{background:var(--paper)}
+  .faq{border-top:1px solid var(--line)}
+  .faq details{border-bottom:1px solid var(--line)}
+  .faq summary{
+    list-style:none;cursor:pointer;padding:30px 4px;display:flex;justify-content:space-between;gap:24px;align-items:center;
+    font-size:clamp(21px,2.6vw,30px);font-weight:500;letter-spacing:-.03em;line-height:1.2;min-height:56px;
+  }
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary .plus{
+    width:46px;height:46px;border-radius:50%;border:1.5px solid var(--line);flex:none;
+    display:grid;place-items:center;font-size:24px;font-weight:400;transition:transform .2s,background .2s,color .2s,border-color .2s;
+  }
+  .faq details[open] summary .plus{transform:rotate(45deg);background:var(--blue);border-color:var(--blue);color:#fff}
+  .faq .a{padding:0 4px 32px;color:var(--muted);font-size:17px;max-width:780px;line-height:1.6}
+
+  /* ---------- inner page hero ---------- */
+  .page-hero{padding:20px 0 76px}
+  @media (max-width:700px){ .page-hero{padding-bottom:52px} }
+  .page-hero h1{font-size:clamp(48px,7.6vw,112px);letter-spacing:-.045em;line-height:.99;max-width:1100px;margin-top:52px}
+  .page-hero .under{display:grid;grid-template-columns:minmax(0,520px) 1fr;gap:40px;margin-top:44px;align-items:end}
+  @media (max-width:820px){ .page-hero .under{grid-template-columns:1fr;gap:26px} }
+  .page-hero .lede{font-size:19.5px;color:var(--ink-2);line-height:1.55}
+  .page-hero .hero-note{margin:0}
+
+  /* ---------- service detail ---------- */
+  .svc-detail{border-top:1px solid var(--line);padding:64px 0;scroll-margin-top:110px}
+  .svc-detail:last-of-type{border-bottom:1px solid var(--line)}
+  .svc-detail .head{display:grid;grid-template-columns:110px 1fr 340px;gap:36px;align-items:start}
+  @media (max-width:1020px){ .svc-detail .head{grid-template-columns:64px 1fr} .svc-detail .thumb{grid-column:2;aspect-ratio:16/9;width:100%} }
+  @media (max-width:560px){ .svc-detail .head{grid-template-columns:1fr;gap:14px} .svc-detail .thumb{grid-column:1;aspect-ratio:16/10} }
+  .svc-detail .num{font-family:"IBM Plex Mono",monospace;font-size:14px;color:var(--blue);padding-top:18px}
+  .svc-detail h2{font-size:clamp(36px,4.6vw,62px)}
+  .svc-detail .lead{color:var(--muted);font-size:18px;margin-top:18px;max-width:640px;line-height:1.6}
+  .svc-detail .thumb{border-radius:18px;overflow:hidden;background:#dfe6ff;aspect-ratio:4/3;align-self:start}
+  .svc-detail .thumb img{width:100%;height:100%;object-fit:cover}
+  .best-for{display:inline-flex;gap:10px;align-items:center;margin-top:26px;background:var(--paper);border-radius:999px;padding:11px 20px;font-size:14.5px;font-weight:500;color:var(--ink-2)}
+  .best-for svg{width:17px;height:17px;color:var(--blue);flex:none}
+  .includes{display:grid;grid-template-columns:repeat(2,1fr);gap:0 56px;margin:48px 0 0 146px}
+  @media (max-width:1020px){ .includes{margin-left:100px} }
+  @media (max-width:760px){ .includes{grid-template-columns:1fr;margin-left:0} }
+  .includes li{
+    list-style:none;display:flex;gap:15px;padding:20px 0;border-top:1px solid var(--line);
+    font-size:16px;color:var(--muted);line-height:1.55;align-items:flex-start;
+  }
+  .includes{padding:0}
+  .includes b{color:var(--ink);font-weight:600}
+  .includes .tick{width:26px;height:26px;border-radius:50%;background:var(--blue);color:#fff;flex:none;display:grid;place-items:center;margin-top:2px}
+  .includes .tick svg{width:12px;height:12px}
+  .svc-detail .btn{margin:36px 0 0 146px}
+  @media (max-width:1020px){ .svc-detail .btn{margin-left:100px} }
+  @media (max-width:760px){ .svc-detail .btn{margin-left:0} }
+
+  /* ---------- why page ---------- */
+  .reasons{display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
+  .reason{grid-column:span 2}
+  .reason:nth-child(4),.reason:nth-child(5){grid-column:span 3}
+  @media (max-width:1020px){ .reasons{grid-template-columns:repeat(2,1fr)} .reason,.reason:nth-child(4){grid-column:span 1} .reason:nth-child(5){grid-column:span 2} }
+  @media (max-width:640px){ .reasons{grid-template-columns:1fr} .reason,.reason:nth-child(4),.reason:nth-child(5){grid-column:span 1} }
+  .reason{background:var(--paper);border-radius:var(--radius);padding:34px;display:flex;flex-direction:column;min-height:300px}
+  .reason .idx{color:var(--blue)}
+  .reason h3{font-size:27px;margin-top:auto;padding-top:52px}
+  .reason p{color:var(--muted);font-size:15.5px;margin-top:12px;line-height:1.6}
+  .compare{border-top:1px solid var(--line)}
+  .compare-row{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line)}
+  .compare-row > div{padding:26px 28px 26px 4px;font-size:17px;line-height:1.5}
+  .compare-row .them{color:var(--muted)}
+  .compare-row .us{font-weight:500;padding-left:28px;border-left:1px solid var(--line);display:flex;gap:14px;align-items:flex-start}
+  .compare-row .us .tick{width:26px;height:26px;border-radius:50%;background:var(--yellow);color:#1c1600;flex:none;display:grid;place-items:center;margin-top:2px}
+  .compare-row .us .tick svg{width:12px;height:12px}
+  .compare-head > div{font-family:"IBM Plex Mono",monospace;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;padding-top:20px;padding-bottom:20px}
+  .compare-head .us{color:var(--blue);font-weight:600}
+  @media (max-width:680px){
+    .compare-row{grid-template-columns:1fr}
+    .compare-row > div{padding:18px 4px 6px}
+    .compare-row .us{border-left:0;padding:6px 4px 20px}
+    .compare-head{display:none}
+    .compare-row .them::before{content:"The usual way: ";font-weight:600;color:var(--ink)}
+  }
+  .promise-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media (max-width:820px){ .promise-grid{grid-template-columns:1fr} }
+  .promise{border-radius:28px;padding:40px 38px 44px}
+  .promise.yes{background:var(--blue);color:#fff}
+  .promise.no{background:var(--paper)}
+  .promise h3{font-size:32px;margin-bottom:30px}
+  .promise ul{list-style:none;margin:0;padding:0;display:grid;gap:18px}
+  .promise li{display:flex;gap:14px;align-items:flex-start;font-size:16.5px;line-height:1.5}
+  .promise.yes li{color:#dbe2ff}
+  .promise.no li{color:var(--muted)}
+  .promise .tick,.promise .cross{width:26px;height:26px;border-radius:50%;flex:none;display:grid;place-items:center;margin-top:2px}
+  .promise .tick{background:var(--yellow);color:#1c1600}
+  .promise .cross{background:#e9e9e2;color:var(--muted)}
+  .promise svg{width:12px;height:12px}
+
+  /* ---------- contact ---------- */
+  .contact-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:56px;align-items:start}
+  @media (max-width:920px){ .contact-grid{grid-template-columns:1fr;gap:40px} }
+  .email-card{background:var(--black);color:#fff;border-radius:28px;padding:40px 38px 42px}
+  .email-card h2{font-size:34px}
+  .email-card p{color:#a7a7ae;font-size:16px;margin-top:14px;line-height:1.6}
+  .email-addr{
+    display:block;margin-top:28px;color:#fff;text-decoration:none;
+    font-size:clamp(21px,2.6vw,29px);font-weight:500;letter-spacing:-.03em;word-break:break-all;line-height:1.2;
+  }
+  .email-addr:hover{color:var(--yellow-soft)}
+  .email-actions{display:flex;flex-wrap:wrap;gap:13px;margin-top:28px}
+  .next-steps{margin-top:14px}
+  .contact-photo{border-radius:28px;overflow:hidden;margin-top:30px;background:#dfe6ff;aspect-ratio:3/2}
+  .contact-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 46%}
+  .next-step{display:grid;grid-template-columns:64px 1fr;gap:20px;padding:26px 0;border-bottom:1px solid var(--line);align-items:start}
+  .next-step .n{font-family:"IBM Plex Mono",monospace;font-size:14px;color:var(--blue);padding-top:5px}
+  .next-step b{display:block;font-size:20px;font-weight:500;letter-spacing:-.025em}
+  .next-step span{color:var(--muted);font-size:15.5px;line-height:1.55;display:block;margin-top:4px}
+  form.contact-form{background:var(--paper);border-radius:28px;padding:40px 38px 42px}
+  @media (max-width:560px){ form.contact-form{padding:30px 22px 34px} .email-card{padding:32px 24px 36px} }
+  form.contact-form h2{font-size:34px}
+  form.contact-form .form-sub{color:var(--muted);font-size:15.5px;margin:12px 0 30px;line-height:1.6}
+  .field{margin-bottom:20px}
+  .field label{display:block;font-weight:600;font-size:14.5px;margin-bottom:8px;letter-spacing:-.01em}
+  .field label .opt{color:var(--muted);font-weight:400}
+  .field input,.field select,.field textarea{
+    width:100%;font:inherit;font-size:16px;color:var(--ink);
+    background:var(--bg);border:1.5px solid transparent;border-radius:16px;
+    padding:15px 17px;min-height:54px;transition:border-color .15s,background .15s;
+  }
+  .field textarea{min-height:132px;resize:vertical}
+  .field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--blue);background:#fff}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media (max-width:560px){ .form-row{grid-template-columns:1fr} }
+  .form-note{font-size:13.5px;color:var(--muted);margin-top:16px;text-align:center;line-height:1.5}
+  form .btn{width:100%;justify-content:space-between}
+  .contact-head{padding:44px 0 48px}
+  @media (max-width:700px){ .contact-head{padding:30px 0 36px} }
+  .contact-head h1{font-size:clamp(48px,7vw,96px);letter-spacing:-.045em;line-height:.99;margin-top:20px}
+  .contact-head p{color:var(--muted);font-size:18px;line-height:1.55;margin-top:20px;max-width:560px}
+  .detail-list{margin-top:30px;border-top:1px solid var(--line-dark)}
+  .detail-row{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:20px 0;border-bottom:1px solid var(--line-dark)}
+  .detail-row .k{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:#a7a7ae;flex:none}
+  .detail-row a{color:#fff;text-decoration:none;font-weight:500;font-size:16.5px;text-align:right;word-break:break-all;line-height:1.35}
+  .detail-row a:hover{color:var(--yellow-soft)}
+  .field .error{display:none;color:#c81e1e;font-size:13.5px;font-weight:500;margin-top:8px;line-height:1.4}
+  .field.invalid .error{display:block}
+  .field.invalid input,.field.invalid select,.field.invalid textarea{border-color:#c81e1e;background:#fff7f7}
+  .form-error{display:none;background:#fff1f1;color:#8f1414;border-radius:14px;padding:14px 17px;font-size:14.5px;font-weight:500;margin-bottom:20px;line-height:1.5}
+  .form-error.show{display:block}
+
+  /* ---------- big CTA + footer ---------- */
+  .cta-sec{background:var(--blue);color:#fff}
+  .cta-sec h2{font-size:clamp(44px,6.4vw,92px);max-width:1000px;margin-top:24px}
+  .cta-sec .row{display:flex;flex-wrap:wrap;gap:28px;align-items:center;margin-top:44px}
+  .cta-sec .mail-line{color:#c9d4ff;font-size:16px}
+  .cta-sec .mail-line a{color:#fff;font-weight:600;text-decoration-color:var(--yellow);text-underline-offset:4px}
+  .cta-sec .cta-services{display:flex;flex-wrap:wrap;gap:10px;margin:38px 0 0;padding:0;list-style:none}
+  .cta-sec .cta-services li{
+    border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:11px 22px;
+    font-size:16px;font-weight:500;color:#fff;background:rgba(255,255,255,.08);
+    transition:background .3s,color .3s,border-color .3s;
+  }
+  .cta-sec .cta-services li:hover{background:var(--yellow);border-color:var(--yellow);color:#1c1600}
+  .plan-btn-spacer{height:56px}
+  @media (max-width:960px){ .plan-btn-spacer{display:none} }
+  footer.site{background:var(--black);color:#a7a7ae}
+  .foot-top{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:44px;padding:76px 0 60px}
+  @media (max-width:820px){ .foot-top{grid-template-columns:1fr;gap:34px;padding:56px 0 44px} }
+  .foot-logo{display:block;width:fit-content;max-width:100%;line-height:0}
+  .foot-logo img{width:320px;max-width:100%;height:auto}
+  .foot-blurb{font-size:15.5px;max-width:360px;margin-top:22px;line-height:1.6}
+  .foot-social{display:inline-flex;align-items:center;gap:10px;margin-top:24px;color:#fff;text-decoration:none;border:1.5px solid rgba(255,255,255,.35);border-radius:999px;padding:11px 20px;min-height:46px;font-weight:500;font-size:15.5px;transition:border-color .18s,color .18s}
+  .foot-social svg{width:15px;height:15px;color:var(--yellow);flex:none}
+  .foot-social:hover{border-color:var(--yellow);color:var(--yellow-soft)}
+  footer h4{color:#fff;font-family:"IBM Plex Mono",monospace;font-size:12.5px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;margin-bottom:18px}
+  .foot-links{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+  .foot-links a{color:#a7a7ae;text-decoration:none;display:inline-flex;padding:7px 0;min-height:38px;align-items:center;font-size:16px}
+  .foot-links a:hover{color:var(--yellow-soft)}
+  .foot-word{
+    font-size:clamp(52px,11.4vw,172px);font-weight:600;letter-spacing:-.055em;line-height:.92;color:#fff;
+    white-space:nowrap;padding-bottom:34px;
+  }
+  .foot-word span{color:var(--blue)}
+  .foot-word i{font-style:normal;color:var(--yellow)}
+  .foot-bottom{border-top:1px solid var(--line-dark);padding:22px 0 28px;font-size:13.5px;display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
+
+
+  /* ---------- shortened home ---------- */
+  .home-strip{position:relative;border-radius:var(--radius);overflow:hidden;background:var(--blue-deep);height:clamp(280px,38vw,460px);margin-bottom:0}
+  .home-strip img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:54% 42%}
+  .home-strip .glass{position:absolute;left:22px;bottom:22px;display:inline-flex;align-items:center;gap:12px;background:rgba(16,16,20,.46);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:8px 22px 8px 8px;font-size:15.5px;font-weight:500;backdrop-filter:blur(8px)}
+  .home-strip .glass .dot{width:38px;height:38px;border-radius:50%;background:var(--yellow);color:#1c1600;display:grid;place-items:center;flex:none}
+  .home-strip .glass .dot svg{width:17px;height:17px}
+  @media (max-width:560px){ .home-strip .glass{left:14px;bottom:14px;font-size:14px;max-width:calc(100% - 28px)} }
+  .solve-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+  @media (max-width:900px){ .solve-grid{grid-template-columns:1fr;gap:36px} }
+  .solve-list{list-style:none;margin:0;padding:0}
+  .solve-list li{display:flex;gap:15px;padding:22px 0;border-top:1px solid var(--line);font-size:16.5px;color:var(--muted);line-height:1.55;align-items:flex-start}
+  .solve-list li:last-child{border-bottom:1px solid var(--line)}
+  .solve-list b{color:var(--ink);font-weight:600}
+  .solve-list .tick{width:26px;height:26px;border-radius:50%;background:var(--blue);color:#fff;flex:none;display:grid;place-items:center;margin-top:2px}
+  .solve-list .tick svg{width:12px;height:12px}
+  .svc-row.compact{grid-template-columns:110px 1fr 64px;padding:34px 0}
+  .svc-row.compact h3{font-size:clamp(28px,3.2vw,42px)}
+  @media (max-width:560px){ .svc-row.compact{grid-template-columns:1fr 52px} }
+
+  /* ---------- meet Daniel (home) ---------- */
+  .meet-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:64px;align-items:center}
+  @media (max-width:900px){ .meet-grid{grid-template-columns:1fr;gap:36px} }
+  .meet-photo{border-radius:var(--radius);overflow:hidden;background:#dfe6ff;aspect-ratio:4/3;box-shadow:0 26px 55px rgba(16,16,20,.14)}
+  .meet-photo img{width:100%;height:100%;object-fit:cover;object-position:62% 38%}
+  .meet-cap{display:flex;justify-content:space-between;gap:16px;padding-top:16px;align-items:baseline;flex-wrap:wrap}
+  .meet-cap b{font-weight:500;font-size:17px;letter-spacing:-.02em}
+  .meet-cap span{color:var(--muted);font-size:14.5px}
+  .meet-copy h2{font-size:clamp(40px,5.2vw,72px);margin-top:22px}
+  .meet-copy p{color:var(--muted);font-size:18px;line-height:1.6;margin-top:22px;max-width:600px}
+  .meet-copy p b{color:var(--ink);font-weight:600}
+  .meet-copy .btn{margin-top:34px}
+
+  .toast{
+    position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    transform:translate(-50%,80px);background:var(--black);color:#fff;font-weight:500;font-size:15px;
+    padding:15px 24px;border-radius:999px;box-shadow:0 18px 40px rgba(0,0,0,.35);
+    transition:transform .3s ease,opacity .3s ease;z-index:90;max-width:calc(100% - 32px);text-align:center;
+    opacity:0;visibility:hidden;pointer-events:none;
+  }
+  .toast.show{transform:translate(-50%,0);opacity:1;visibility:visible}
+  .toast .y{color:var(--yellow)}
+  /* ---------- iOS-inspired motion and glass layer ---------- */
+  :root{
+    --spring:cubic-bezier(.22,1.36,.36,1);
+    --spring-soft:cubic-bezier(.3,1.25,.4,1);
+    --ease-out:cubic-bezier(.22,.61,.21,1);
+    --glass-light:linear-gradient(135deg,rgba(255,255,255,.78),rgba(255,255,255,.44));
+    --glass-edge:rgba(255,255,255,.72);
+    --shadow-float:0 18px 45px rgba(16,16,20,.13),0 2px 8px rgba(16,16,20,.06),inset 0 1px 0 rgba(255,255,255,.85);
+  }
+  ::selection{background:var(--yellow);color:#1c1600}
+  .scroll-progress{
+    position:fixed;top:0;left:0;right:0;height:3px;z-index:100;pointer-events:none;
+    background:linear-gradient(90deg,var(--blue),#6f86ff 55%,var(--yellow));
+    transform:scaleX(0);transform-origin:0 50%;
+  }
+
+  /* floating liquid-glass header */
+  header.site{top:12px;background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none}
+  header.site .bar{
+    min-height:74px;padding:7px 8px 7px 20px;border-radius:999px;
+    background:var(--glass-light);
+    border:1px solid var(--glass-edge);
+    box-shadow:var(--shadow-float);
+    backdrop-filter:blur(22px) saturate(185%);-webkit-backdrop-filter:blur(22px) saturate(185%);
+    transition:min-height .45s var(--spring),box-shadow .45s var(--ease-out),background .45s var(--ease-out);
+  }
+  header.site.scrolled .bar{
+    min-height:64px;
+    background:linear-gradient(135deg,rgba(255,255,255,.9),rgba(255,255,255,.62));
+    box-shadow:0 22px 55px rgba(16,16,20,.18),0 3px 10px rgba(16,16,20,.07),inset 0 1px 0 rgba(255,255,255,.95);
+  }
+  .brand-icon{height:44px;transition:transform .45s var(--spring)}
+  .brand:hover .brand-icon{transform:scale(1.06) rotate(-2deg)}
+  nav.main{
+    background:rgba(255,255,255,.42);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.8),inset 0 0 0 1px rgba(255,255,255,.45),0 4px 14px rgba(16,16,20,.05);
+    backdrop-filter:blur(16px) saturate(170%);-webkit-backdrop-filter:blur(16px) saturate(170%);
+  }
+  nav.main a{transition:background .3s var(--ease-out),color .3s,transform .35s var(--spring),box-shadow .3s}
+  nav.main a:hover{transform:translateY(-1px)}
+  nav.main a:active{transform:scale(.96)}
+  nav.main a[aria-current="page"]{
+    background:rgba(255,255,255,.92);color:var(--ink);
+    box-shadow:0 6px 16px rgba(16,16,20,.1),inset 0 1px 0 #fff;
+  }
+  .burger{
+    background:rgba(255,255,255,.62);
+    box-shadow:inset 0 1px 0 #fff,0 6px 16px rgba(16,16,20,.08);
+    transition:transform .35s var(--spring),background .3s;
+  }
+  .burger:active{transform:scale(.92)}
+  .burger svg{transition:transform .45s var(--spring)}
+  .burger.open svg{transform:rotate(90deg)}
+  @media (max-width:1060px){
+    nav.main{
+      top:calc(100% + 10px);border-radius:28px;padding:10px;
+      background:linear-gradient(150deg,rgba(255,255,255,.94),rgba(255,255,255,.78));
+      border:1px solid var(--glass-edge);
+      box-shadow:0 30px 65px rgba(16,16,20,.22),inset 0 1px 0 #fff;
+      transform-origin:calc(100% - 34px) 0;
+    }
+    nav.main.open{display:flex;animation:menuPop .5s var(--spring) both}
+    @keyframes menuPop{from{opacity:0;transform:translateY(-10px) scale(.96)}to{opacity:1;transform:none}}
+  }
+  @media (max-width:640px){
+    header.site{top:8px}
+    header.site .bar{min-height:66px;padding-left:14px}
+    header.site.scrolled .bar{min-height:60px}
+    .brand-icon{height:40px}
+  }
+
+  /* spring buttons with a glass sheen sweep */
+  .btn{
+    position:relative;overflow:hidden;isolation:isolate;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 10px 24px rgba(16,16,20,.1);
+    transition:background .3s var(--ease-out),color .3s,box-shadow .4s var(--ease-out),transform .45s var(--spring),filter .3s;
+  }
+  .btn::after{
+    content:"";position:absolute;top:-40%;bottom:-40%;left:-70%;width:42%;z-index:0;pointer-events:none;
+    background:linear-gradient(100deg,transparent,rgba(255,255,255,.42),transparent);
+    transform:skewX(-18deg);transition:left .75s var(--ease-out);
+  }
+  .btn .chip{position:relative;z-index:1;transition:transform .5s var(--spring)}
+  .btn:hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 16px 34px rgba(16,16,20,.16)}
+  .btn:hover::after{left:135%}
+  .btn:hover .chip{transform:translate(3px,-3px) scale(1.07)}
+  .btn:active{transform:translateY(0) scale(.965);transition-duration:.12s}
+  .btn-outline{box-shadow:inset 0 0 0 1.5px #b9b9b0,inset 0 1px 0 rgba(255,255,255,.7),0 8px 20px rgba(16,16,20,.05)}
+  .btn-outline:hover{box-shadow:inset 0 0 0 1.5px var(--ink),0 14px 30px rgba(16,16,20,.12)}
+  .circle-arrow{transition:background .3s,color .3s,border-color .3s,transform .5s var(--spring),box-shadow .35s}
+  .circle-arrow:hover{transform:translate(2px,-2px) scale(1.06);box-shadow:0 12px 24px rgba(30,60,255,.25)}
+
+  /* page and hero entrance */
+  html.js .page.active{animation:pageIn .6s var(--ease-out) both}
+  @keyframes pageIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  html.js .page.active .hero h1 .line,
+  html.js .page.active .page-hero h1{
+    animation:heroIn .75s var(--spring-soft) both;
+  }
+  html.js .page.active .hero h1 .line:nth-child(2){animation-delay:.09s}
+  html.js .page.active .hero h1 .line:nth-child(3){animation-delay:.18s}
+  html.js .page.active .hero-under,
+  html.js .page.active .page-hero .under{animation:heroIn .75s var(--spring-soft) .14s both}
+  @keyframes heroIn{from{opacity:0;transform:translateY(36px);filter:blur(4px)}to{opacity:1;transform:none;filter:blur(0)}}
+  .hero h1 .pill-img{box-shadow:0 14px 30px rgba(10,30,143,.28),inset 0 1px 0 rgba(255,255,255,.5)}
+  .label::before{box-shadow:0 0 0 0 rgba(30,60,255,.35);animation:dotPulse 2.8s var(--ease-out) infinite}
+  .label.on-dark::before,.label.on-blue::before{box-shadow:0 0 0 0 rgba(255,201,20,.4)}
+  @keyframes dotPulse{0%{box-shadow:0 0 0 0 rgba(30,60,255,.32)}55%{box-shadow:0 0 0 8px rgba(30,60,255,0)}100%{box-shadow:0 0 0 0 rgba(30,60,255,0)}}
+
+  /* scroll reveal: soft rise, slight scale and deblur */
+  html.js .reveal{
+    opacity:.18;transform:translateY(30px) scale(.99);filter:blur(5px);
+    transition:opacity .85s var(--ease-out),transform .95s var(--spring-soft),filter .85s var(--ease-out);
+  }
+  html.js .reveal.in{opacity:1;transform:none;filter:blur(0)}
+  html.js .reveal.in :is(.pain,.step,.reason,.plan,.svc-row,.compare-row,.promise,.stat,.solve-list li,.includes li,.next-step){
+    animation:riseIn .85s var(--spring-soft) backwards;
+  }
+  html.js .reveal.in :is(.pain,.step,.reason,.plan,.svc-row,.compare-row,.promise,.stat,.solve-list li,.includes li,.next-step):nth-child(2){animation-delay:.07s}
+  html.js .reveal.in :is(.pain,.step,.reason,.plan,.svc-row,.compare-row,.promise,.stat,.solve-list li,.includes li,.next-step):nth-child(3){animation-delay:.14s}
+  html.js .reveal.in :is(.pain,.step,.reason,.plan,.svc-row,.compare-row,.promise,.stat,.solve-list li,.includes li,.next-step):nth-child(4){animation-delay:.21s}
+  html.js .reveal.in :is(.pain,.step,.reason,.plan,.svc-row,.compare-row,.promise,.stat,.solve-list li,.includes li,.next-step):nth-child(5){animation-delay:.28s}
+  html.js .reveal.in :is(.pain,.step,.reason,.plan,.svc-row,.compare-row,.promise,.stat,.solve-list li,.includes li,.next-step):nth-child(6){animation-delay:.35s}
+  @keyframes riseIn{
+    from{opacity:0;transform:translateY(calc(var(--rest-y,0px) + 28px)) scale(.98)}
+    to{opacity:1;transform:translateY(var(--rest-y,0px)) scale(1)}
+  }
+  .pain{--rest-y:0px;transform:translateY(var(--rest-y))}
+  .pain:nth-child(even){--rest-y:56px}
+  @media (max-width:820px){ .pain:nth-child(even){--rest-y:0px} }
+
+  /* glass cards: specular spotlight follows the pointer, spring lift on hover */
+  .pain,.reason,.plan,.step,.promise,.email-card,form.contact-form,.ecom-addon,.also-note{
+    position:relative;isolation:isolate;
+    transition:transform .55s var(--spring),box-shadow .5s var(--ease-out),border-color .4s;
+  }
+  .pain,.reason,.plan,.step,.promise{overflow:hidden}
+  .pain::after,.reason::after,.plan::after,.step::after,.promise::after{
+    content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;
+    transition:opacity .45s var(--ease-out);
+    background:radial-gradient(340px circle at var(--mx,50%) var(--my,50%),rgba(30,60,255,.1),transparent 65%);
+  }
+  .pain::after,.step::after,.plan.dark-card::after,.promise.yes::after{
+    background:radial-gradient(340px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.2),transparent 65%);
+  }
+  .reason,.plan,.ecom-addon,form.contact-form{
+    box-shadow:0 2px 6px rgba(16,16,20,.04),0 18px 40px rgba(16,16,20,.05),inset 0 1px 0 #fff;
+  }
+  @media (hover:hover) and (pointer:fine){
+    .pain:hover,.reason:hover,.plan:hover,.step:hover,.promise:hover{
+      transform:translateY(calc(var(--rest-y,0px) - 7px)) scale(1.012);
+      box-shadow:0 30px 60px rgba(16,16,20,.16),inset 0 1px 0 rgba(255,255,255,.7);
+    }
+    .pain:hover{border-color:rgba(255,201,20,.55)}
+    .step:hover{border-color:rgba(255,255,255,.75)}
+    .pain:hover::after,.reason:hover::after,.plan:hover::after,.step:hover::after,.promise:hover::after{opacity:1}
+    .svc-row h3,.svc-row .desc{transition:transform .55s var(--spring),color .3s}
+    .svc-row:hover h3{transform:translateX(9px)}
+    .svc-row:hover .desc{transform:translateX(9px)}
+    .tags span{transition:transform .4s var(--spring),background .3s,color .3s,border-color .3s}
+    .tags span:hover{transform:translateY(-2px);background:var(--blue);border-color:var(--blue);color:#fff}
+    .thumb img{transition:transform .9s var(--spring-soft)}
+    .svc-row:hover .thumb img,.svc-detail .thumb:hover img{transform:scale(1.07)}
+    .foot-social,.foot-links a{transition:transform .4s var(--spring),color .3s,border-color .3s}
+    .foot-links a:hover{transform:translateX(5px)}
+    .foot-social:hover{transform:translateY(-2px)}
+  }
+  .pain:active,.reason:active,.plan:active,.step:active{transform:translateY(var(--rest-y,0px)) scale(.99)}
+
+  /* ambient sheen drifting behind dark and blue sections (parallax via --py) */
+  .dark,.blue-sec,.cta-sec{position:relative;overflow:hidden;isolation:isolate}
+  .dark>.wrap,.blue-sec>.wrap,.cta-sec>.wrap{position:relative;z-index:1}
+  .dark::before,.blue-sec::before,.cta-sec::before{
+    content:"";position:absolute;z-index:0;pointer-events:none;
+    width:72%;height:150%;top:-25%;right:-18%;
+    background:
+      radial-gradient(closest-side,rgba(255,201,20,.17),transparent 72%),
+      radial-gradient(closest-side,rgba(111,134,255,.3),transparent 72%);
+    background-position:78% 12%,18% 82%;
+    background-size:58% 58%,72% 72%;
+    background-repeat:no-repeat;
+    transform:translateY(var(--py,0px));
+  }
+  .blue-sec::before,.cta-sec::before{
+    background:
+      radial-gradient(closest-side,rgba(255,255,255,.22),transparent 72%),
+      radial-gradient(closest-side,rgba(255,201,20,.2),transparent 72%);
+    background-position:80% 8%,12% 88%;
+    background-size:60% 60%,66% 66%;
+    background-repeat:no-repeat;
+  }
+
+  /* floating glass chips over photos */
+  .home-strip .glass,.bento-main .glass{
+    background:linear-gradient(135deg,rgba(16,16,20,.52),rgba(16,16,20,.34));
+    border:1px solid rgba(255,255,255,.45);
+    box-shadow:0 16px 36px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.55);
+    backdrop-filter:blur(16px) saturate(180%);-webkit-backdrop-filter:blur(16px) saturate(180%);
+    animation:chipFloat 6s ease-in-out infinite alternate;
+  }
+  @keyframes chipFloat{from{transform:translateY(0)}to{transform:translateY(-6px)}}
+  .home-strip,.about-photo,.contact-photo{box-shadow:0 26px 55px rgba(16,16,20,.14)}
+  img.parallax{will-change:transform}
+
+  /* faq, form and toast micro-motion */
+  .faq summary .plus{transition:transform .5s var(--spring),background .3s,color .3s,border-color .3s}
+  .faq summary:hover .plus{transform:scale(1.1);border-color:var(--blue);color:var(--blue)}
+  .faq details[open] summary .plus{transform:rotate(45deg) scale(1.05)}
+  html.js .faq details[open] .a{animation:faqIn .55s var(--spring-soft) both}
+  @keyframes faqIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+  .field input,.field select,.field textarea{
+    transition:border-color .3s,background .3s,box-shadow .4s var(--ease-out),transform .4s var(--spring);
+  }
+  .field input:focus,.field select:focus,.field textarea:focus{
+    transform:translateY(-1px);
+    box-shadow:0 12px 28px rgba(30,60,255,.13),inset 0 1px 0 #fff;
+  }
+  .toast{
+    background:linear-gradient(135deg,rgba(24,24,28,.92),rgba(16,16,20,.82));
+    border:1px solid rgba(255,255,255,.22);
+    backdrop-filter:blur(18px) saturate(170%);-webkit-backdrop-filter:blur(18px) saturate(170%);
+    transition:transform .6s var(--spring),opacity .35s var(--ease-out),visibility .35s;
+  }
+  .email-addr{transition:color .3s,transform .45s var(--spring)}
+  .email-addr:hover{transform:translateX(4px)}
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto!important}
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .reveal,html.js .reveal{opacity:1!important;transform:none!important;filter:none!important}
+    .home-strip .glass,.bento-main .glass{transform:none}
+    .btn:hover,.btn:active,.reason:hover,.plan:hover,.step:hover,.promise:hover,
+    .svc-row:hover h3,.svc-row:hover .desc,.email-addr:hover{transform:none}
+    .pain:hover,.pain:active{transform:translateY(var(--rest-y,0px))}
+    .scroll-progress{display:none}
+  }
+
+</style>
+<script>if(!window.matchMedia||!window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('js');}</script>
+<link rel="canonical" href="https://adunbiecomm.org/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="AdunbiEcomm" />
+<meta property="og:title" content="AdunbiEcomm | Google SEO, AEO, GEO &amp; LLM SEO" />
+<meta property="og:description" content="AdunbiEcomm: Daniel helps local businesses get found on Google Search and Google Maps, and named in AI answers like ChatGPT, Gemini and Perplexity. Google SEO, local SEO, AEO, GEO and LLM SEO." />
+<meta property="og:url" content="https://adunbiecomm.org/" />
+<meta property="og:image" content="https://adunbiecomm.org/assets/photo-shopkeeper.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="AdunbiEcomm | Google SEO, AEO, GEO &amp; LLM SEO" />
+<meta name="twitter:description" content="AdunbiEcomm: Daniel helps local businesses get found on Google Search and Google Maps, and named in AI answers like ChatGPT, Gemini and Perplexity. Google SEO, local SEO, AEO, GEO and LLM SEO." />
+<meta name="twitter:image" content="https://adunbiecomm.org/assets/photo-shopkeeper.jpg" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://adunbiecomm.org/#organization",
+      "name": "AdunbiEcomm",
+      "url": "https://adunbiecomm.org/",
+      "email": "daniel@adunbiecomm.org",
+      "slogan": "Get Found. Grow Online.",
+      "description": "AdunbiEcomm: Daniel helps local businesses get found on Google Search and Google Maps, and named in AI answers like ChatGPT, Gemini and Perplexity. Google SEO, local SEO, AEO, GEO and LLM SEO.",
+      "founder": {
+        "@id": "https://adunbiecomm.org/#daniel"
+      },
+      "sameAs": [
+        "https://www.facebook.com/profile.php?id=61595193124782"
+      ],
+      "knowsAbout": [
+        "Google SEO",
+        "Local SEO",
+        "Google Business Profile",
+        "AEO",
+        "GEO",
+        "LLM SEO",
+        "Ecommerce optimisation"
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://adunbiecomm.org/#daniel",
+      "name": "Daniel",
+      "url": "https://adunbiecomm.org/",
+      "email": "daniel@adunbiecomm.org",
+      "worksFor": {
+        "@id": "https://adunbiecomm.org/#organization"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://adunbiecomm.org/#website",
+      "name": "AdunbiEcomm",
+      "url": "https://adunbiecomm.org/",
+      "publisher": {
+        "@id": "https://adunbiecomm.org/#organization"
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<!-- Photography: Pexels (pexels.com, free to use, no attribution required), downloaded 2026-12-12 as local copies.
+     photo-map-phone.jpg = Pexels photo 4543006 · photo-analytics-desk.jpg = 6248959 · photo-storefront.jpg = 5914986
+     photo-hands-laptop.jpg = 6193662 · photo-shopkeeper.jpg = 8422730 · photo-phone-search.jpg = 8824105
+     photo-ecommerce-packing.jpg = 7289732 · photo-audit-dashboard.jpg = 7857560
+     photo-strategy-whiteboard.jpg = 7710074 · photo-shop-counter.jpg = 3735168
+     photo-daniel-placeholder.jpg = 6077859 (added 2026-12-18)
+     Source files: https://images.pexels.com/photos/<id>/pexels-photo-<id>.jpeg
+     Stock people are illustrative only. None of them is Daniel. The Meet Daniel photo on the home
+     page is a stock portrait until Daniel's own photo replaces it. -->
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-ne" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M8 6h10v10"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  </defs>
+</svg>
+
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+<header class="site" id="siteHeader">
+  <div class="wrap bar">
+    <a class="brand" href="#home" data-nav="home" aria-label="AdunbiEcomm home">
+      <img class="brand-icon" src="assets/logo-icon.png" alt="" width="297" height="360">
+      <span class="brand-name">Adunbi<span>Ecomm</span></span>
+    </a>
+    <nav class="main" id="mainNav" aria-label="Main">
+      <a href="#home" data-nav="home">Home</a>
+      <a href="#services" data-nav="services">Services</a>
+      <a href="#why-choose-us" data-nav="why">Why Choose Us</a>
+      <a href="#contact" data-nav="contact">Contact</a>
+    </nav>
+    <a class="btn btn-black" href="#contact" data-nav="contact">Ask for an audit <span class="chip"><svg aria-hidden="true"><use href="#i-ne"/></svg></span></a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav">
+      <svg aria-hidden="true"><use href="#i-menu"/></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+
+<!-- ================= HOME ================= -->
+<section class="page" id="page-home" aria-label="Home">
+  <div class="wrap">
+    <div class="meta-row mono">
+      <span class="label">Search &amp; AI visibility by Daniel</span>
+      <span class="mid">(Google Maps · Google SEO · AEO · GEO · LLM SEO)</span>
+      <span class="avail">Audits by email</span>
+    </div>
+
+    <div class="hero">
+      <h1>
+        <span class="line">Get found.</span>
+        <span class="line"><span class="pill-img"><img class="photo" src="assets/photo-map-phone.jpg" alt="" width="1200" height="1797"></span>Get trusted.</span>
+        <span class="line">Get chosen<span class="sq" aria-hidden="true"></span></span>
+      </h1>
+      <div class="hero-under">
+        <div>
+          <p class="lede">I&rsquo;m Daniel. I help <strong>local businesses get found on Google Search and Google Maps, and named when people ask ChatGPT, Gemini or Perplexity who to use</strong>. We start with a live audit, so you see the real problem before you spend anything.</p>
+          <div class="hero-ctas">
+            <a class="btn btn-blue" href="#contact" data-nav="contact">Ask for a visibility audit <span class="chip"><svg aria-hidden="true"><use href="#i-ne"/></svg></span></a>
+            <a class="btn btn-outline" href="#services" data-nav="services">See the services <span class="chip"><svg aria-hidden="true"><use href="#i-ne"/></svg></span></a>
+          </div>
+        </div>
+        <p class="hero-note mono">(Audit first. Plain English.<br>No fake proof.<br>No ranking guarantees.)</p>
+      </div>
+    </div>
+
+    <div class="home-strip reveal">
+      <img class="photo" src="assets/photo-analytics-desk.jpg" alt="Over-the-shoulder view of a laptop showing analytics charts beside a printed dashboard" width="1920" height="1281">
+      <span class="glass"><span class="dot"><svg aria-hidden="true"><use href="#i-pin"/></svg></span> Google Maps · ChatGPT · Gemini · Perplexity</span>
+    </div>
+  </div>
+
+  <!-- problem -->
+  <div class="dark section" style="margin-top:clamp(64px,9vw,104px)">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <span class="label on-dark">The problem</span>
+          <h2>Good businesses lose to more visible ones.</h2>
+        </div>
+        <div class="side">
+          <p>Before anyone calls or books, they search Google Maps or ask an AI tool who to use. If they cannot find you, or what they find looks incomplete, they do not complain. They choose the competitor who looked easier to trust.</p>
+          <a class="btn btn-white" href="#contact" data-nav="contact">Check my visibility <span class="chip"><svg aria-hidden="true"><use href="#i-ne"/></svg></span></a>
+        </div>
+      </div>
+      <div class="pain-grid reveal">
+        <article class="pain">
+          <span class="tag">Google Maps</span>
+          <div class="row"><h3>Hard to find</h3><span class="idx mono">(01)</span></div>
+          <p>Your profile does not show up when nearby, ready-to-act customers search.</p>
+        </article>
+        <article class="pain">
+          <span class="tag yellow">Reviews</span>
+          <div class="row"><h3>Hard to trust</h3><span class="idx mono">(02)</span></div>
+          <p>Few reviews, missing photos, wrong hours or no clear services make people hesitate.</p>
+        </article>
+        <article class="pain">
+          <span class="tag">AI answers</span>
+          <div class="row"><h3>Invisible to AI</h3><span class="idx mono">(03)</span></div>
+          <p>When customers ask ChatGPT, Gemini or Perplexity who to use, those tools cannot name a business they cannot clearly understand or verify.</p>
+        </article>
+        <article class="pain">
+          <span class="tag yellow">Your website</span>
+          <div class="row"><h3>Hard to understand</h3><span class="idx mono">(04)</span></div>
+          <p>Thin service pages and missing answers give Google and AI tools little to rank, quote or recommend.</p>
+        </article>
+      </div>
+      <div class="after-grid"></div>
+    </div>
+  </div>
+
+  <!-- how I solve it -->
+  <div class="section">
+    <div class="wrap">
+      <div class="solve-grid">
+        <div class="reveal">
+          <span class="label">How I solve it</span>
+          <p class="statement" style="margin-top:24px">I check what customers, Google and AI tools actually see. <span class="fade">Then I fix the gaps that cost you enquiries, in order, and explain every change in plain English. You deal with me directly, start to finish.</span></p>
+          <a class="btn btn-black" href="#why-choose-us" data-nav="why" style="margin-top:36px">Why work with Daniel <span class="chip"><svg aria-hidden="true"><use href="#i-ne"/></svg></span></a>
+        </div>
+        <ul class="solve-list reveal">
+          <li><span class="tick"><svg aria-hidden="true"><use href="#i-check"/></svg></span><span><b>Google profile fixed properly.</b> Categories, services, hours, photos and contact paths checked live on Search and Maps.</span></li>
+          <li><span class="tick"><svg aria-hidden="true"><use href="#i-check"/></svg></span><span><b>Website pages that answer real searches.</b> One clear page per service, so Google knows what you do and where.</span></li>
+          <li><span class="tick"><svg aria-hidden="true"><use href="#i-check"/></svg></span><span><b>Facts AI tools can verify.</b> The same clear business details everywhere, so ChatGPT, Gemini and Perplexity can name you with confidence.</span></li>
+          <li><span class="tick"><svg aria-hidden="true"><use href="#i-check"/></svg></span><span><b>Reviews earned honestly.</b> A simple system for more real reviews. No fake reviews, no shortcuts that put your profile at risk.</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- meet Daniel -->
+  <div class="section" style="padding-top:0">
+    <div class="wrap">
+      <div class="meet-grid">
+        <figure class="reveal" style="margin:0">
+          <div class="meet-photo">
+            <!-- Placeholder stock photo from Pexels (photo 6077859). This is not Daniel.
+                 Replace assets/photo-daniel-placeholder.jpg with Daniel's own photo when it is ready,
+                 then update the alt text and caption below. -->
+            <img class="photo" src="assets/photo-daniel-placeholder.jpg" alt="Professional man in a suit sitting in an office" width="1200" height="627" loading="lazy">
+          </div>
+          <figcaption class="meet-cap">
+            <b>Daniel, founder of AdunbiEcomm</b>
+          </figcaption>
+        </figure>
+        <div class="meet-copy reveal">
+          <span class="label">Meet Daniel</span>
+          <h2>Hi, I&rsquo;m Daniel<span class="sq" aria-hidden="true"></span></h2>
+          <p>I&rsquo;m the founder of <b>AdunbiEcomm</b>, from <b>Africa</b>, and I work with local businesses remotely. When you email AdunbiEcomm, you deal with me directly, from the first audit to the final report.</p>
+          <p>I help local businesses get found on Google Search and Google Maps, and named when people ask ChatGPT, Gemini or Perplexity who to use. The work covers <b>Google SEO, local SEO, AEO, GEO and LLM SEO</b>, with ecommerce support alongside it for businesses that sell online.</p>
+          <div class="tags" aria-label="What Daniel does">
+            <span>Google SEO</span><span>Local SEO</span><span>AEO</span><span>GEO</span><span>LLM SEO</span><span>Ecommerce</span>
+          </div>
+          <a class="btn btn-black" href="mailto:daniel@adunbiecomm.org">Email Daniel <span class="chip"><svg aria-hidden="true"><use href="#i-ne"/></svg></span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- core services summary -->
+  <div class="section" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <span class="label">Core services</span>
+          <h2>Four connected jobs. One goal: be chosen.</h2>
+        </div>
+        <div class="side">
+          <p>These overlap, so one strong foundation helps you rank on Google and get named in AI answers. Full detail is on the Services page.</p>
+          <a class="btn btn-black" href="#services" data-nav="services">All services in detail <span class="chip"><svg aria-hidden="true"><use href="#i-ne"/></svg></span></a>
+        </div>
+      </div>
+      <div class="svc-list reveal">
+        <button class="svc-row compact" data-goto="services" data-scroll="svc-local">
+          <span class="num">(01)</span>
+          <span><h3>Google Business Profile &amp; Local SEO</h3>
+          <span class="desc" style="display:block">Show up in Google Search and Maps with a complete, accurate profile customers can trust.</span></span>
+          <span class="circle-arrow"><svg aria-hidden="true"><use href="#i-ne"/></svg></span>
+        </button>
+        <button class="svc-row compact" data-goto="services" data-scroll="svc-google-seo">
+          <span class="num">(02)</span>
+          <span><h3>Google SEO</h3>
+          <span class="desc" style="display:block">Service pages and technical basics built around what customers actually search for.</span></span>
+          <span class="circle-arrow"><svg aria-hidden="true"><use href="#i-ne"/></svg></span>
+        </button>
+        <button class="svc-row compact" data-goto="services" data-scroll="svc-aeo">
+          <span class="num">(03)</span>
+          <span><h3>AEO: Answer Engine Optimisation</h3>
+          <span class="desc" style="display:block">Direct, answer-ready content for Google AI Overviews, featured answers and voice search.</span></span>
+          <span class="circle-arrow"><svg aria-hidden="true"><use href="#i-ne"/></svg></span>
+        </button>
+        <button class="svc-row compact" data-goto="services" data-scroll="svc-geo-llm">
+          <span class="num">(04)</span>
+          <span><h3>GEO &amp; LLM SEO</h3>
+          <span class="desc" style="display:block">Clear, consistent, credible facts so ChatGPT, Gemini, Perplexity and Claude can understand and name you.</span></span>
+          <span class="circle-arrow"><svg aria-hidden="true"><use href="#i-ne"/></svg></span>
+        </button>
+      </div>
+      <div class="also-note reveal">
+        <p><b>Also available:</b> ecommerce support. It is a real service here, alongside the search and AI work above: product listings, store search and conversion basics.</p>
+        <a href="#services" data-goto="services" data-scroll="svc-ecom">Ecommerce support &rarr;</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- process -->
+  <div class="blue-sec section">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <span class="label on-blue">How it works</span>
+          <h2>Audit. Fix. Grow<span class="sq" aria-hidden="true"></span></h2>
+        </div>
+        <p class="side">No generic package pushed at you. Audit first, then scope and price agreed with you before any work starts.</p>
+      </div>
+      <div class="steps reveal">
+        <div class="step first">
+          <div class="n">01</div>
+          <h3>Audit</h3>
+          <p>I check your Google profile and website live, across Google Maps and AI answers. Verified gaps only. Anything I cannot confirm is labelled, never guessed.</p>
+        </div>
+        <div class="step">
+          <div class="n">02</div>
+          <h3>Fix</h3>
+          <p>We close the highest-impact gaps first: profile, services, reviews, website pages, and the answers and facts AI tools rely on.</p>
+        </div>
+        <div class="step">
+          <div class="n">03</div>
+          <h3>Grow</h3>
+          <p>Fresh reviews, better answer-ready content and stronger pages, rechecked so you can see what changed. No guarantees, just honest work that compounds.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ================= SERVICES ================= -->
+<section class="page" id="page-services" aria-label="Services">
+  <div class="wrap">
+    <div class="meta-row mono">
+      <span class="label">Services</span>
+      <span class="mid">(Google SEO · AEO · GEO · LLM SEO)</span>
+      <span class="avail">Audits by email</span>
+    </div>
+    <div class="page-hero">
+      <h1>Google SEO, AEO, GEO &amp; LLM SEO: to be found, trusted &amp; chosen<span class="sq" aria-hidden="true"></span></h1>
+      <div class="under">
+        <p class="lede">This is the core of AdunbiEcomm: getting found on Google Search and Google Maps, and named in AI answers. The disciplines overlap, so we start with a live audit and fix what your business actually needs, not a template. Ecommerce support is also available. You&rsquo;ll find it at the bottom of this page.</p>
+        <div class="hero-note">
+          <a class="btn btn-blue" href="#contact" data-nav="contact">Ask for a visibility audit <span class="chip"><svg aria-hidden="true"><use href="#i-ne"/></svg></span></a>
+        </div>
+      </div>
+    </div>
+
+    <div style="padding-bottom:104px">
+      <article class="svc-detail" id="svc-local">
+        <div class="head">
+          <span class="num">(01)</span>
+          <div>
+            <h2>Google Business Profile &amp; Local SEO</h2>
+            <p class="lead">Your Google profile is often the first, sometimes only, impression a customer gets. I make sure it&rsquo;s complete, accurate and optimised so you show up in Search and Maps, and look like the safe choice when you do.</p>
+            <span class="best-for"><svg aria-hidden="true"><use href="#i-pin"/></svg> Best for businesses that serve customers in a place</span>
+          </div>
+          <div class="thumb"><img class="photo" src="assets/photo-shopkeeper.jpg" alt="" width="1000" height="668" loading="lazy" style="object-position:22% 20%"></div>
+        </div>
+        <ul class="includes">
+          <li><span class="tick"><svg aria-hidden="true"><use href="#i-check"/></svg></span><span><b>Profile audit &amp; setup</b>: categories, services, hours, photos and details checked against what customers actually search for.</span></li>
+          <li><span class="tick"><svg aria-hidden="true"><use href="#i-check"/></svg></span><span><b>Local SEO foundations</b>: consistent business information across the web so Google trusts and ranks your profile.</span></li>
+          <li><span class="tick"><svg aria-hidden="true"><use href="#i-check"/></svg></span><span><b>Review system</b>: a simple, honest way to earn more reviews and respond to them well.</span></li>
+          <li><span class="tick"><svg aria-hidden="true"><use href="#i-check"/></svg></span><span><b>Booking &amp; contact paths</b>: making the next step (call, book, message, directions) obvious and friction-free.</span></li>
+          <li><span class="tick"><svg aria-hidden="true"><use href="#i-check"/></svg></span><span><b>Competitor gap check</b>: what better-ranked competitors are doing that you&rsquo;re not, yet.</span></li>
+        </ul>
+      </article>
+
+      <article class="svc-detail" id="svc-google-seo">
+        <div class="head">
+          <span class="num">(02)</span>
+          <div>
+            <h2>Google SEO</h2>
+            <p class="lead">Your website should answer the searches your customers actually make. I shape service pages, structure and technical basics so Google can understand what you offer, where, and why you&rsquo;re credible, the foundation that AEO, GEO and LLM SEO build on.</p>
+            <span class="best-for"><svg aria-hidden="true"><use href="#i-pin"/></svg> Best for businesses whose website is invisible or unclear in search</span>
+          </div>
+          <div class="thumb"><img class="photo" src="assets/photo-analytics-desk.jpg" alt="" width="1920" height="1281" loading="lazy" style="object-position:70% 30%"></div>
+        </div>
+        <ul class="includes">
+          <li><span class="tick"><svg aria-hidden="true"><use href="#i-check"/></svg></span><span><b>Search-intent service pages</b>: one clear page per service, written around real customer searches.</span></li>
+          <li><span class="tick"><svg aria-hidden="true"><use href="#i-check"/></svg></span><span><b>On-page essentials</b>: titles, headings and copy that say plainly what you do and who it&rsquo;s for.</span></li>
+          <li><span class="tick"><svg aria-hidden="true"><use href="#i-check"/></svg></span><span><b>Technical basics</b>: crawlability, speed, mobile layout and structured data checked and tidied.</span></li>
+          <li><span class="tick"><svg aria-hidden="true"><use href="#i-check"/></svg></span><span><b>Internal linking</b>: pages connected so customers and search engines find the right service fast.</span></li>
+          <li><span class="tick"><svg aria-hidden="true"><use href="#i-check"/></svg></span><span><b>Local relevance</b>: location signals aligned with your Google profile, not fighting it.</span></li>
+        </ul>
+      </article>
+
+      <article class="svc-detail" id="svc-aeo">
+        <div class="head">
+          <span class="num">(03)</span>
+          <div>
+            <h2>AEO: Answer Engine Optimisation</h2>
+            <p class="lead">More searches now end in a direct answer (Google AI Overviews, featured snippets, voice assistants) instead of a list of links. AEO makes your business the clear, quotable source those answers are built from.</p>
+            <span class="best-for"><svg aria-hidden="true"><use href="#i-pin"/></svg> Best for businesses customers research with questions before calling</span>
+          </div>
+          <div class="thumb"><img class="photo" src="assets/photo-phone-search.jpg" alt="" width="1000" height="667" loading="lazy" style="object-position:60% 50%"></div>
+        </div>
+        <ul class="includes">
+          <li><span class="tick"><svg aria-hidden="true"><use href="#i-check"/></svg></span><span><b>Question-led content</b>: pages and FAQs written the way customers actually ask.</span></li>
+          <li><span class="tick"><svg aria-hidden="true"><use href="#i-check"/></svg></span><span><b>Direct answers first</b>: concise, accurate answers up front, detail after.</span></li>
+          <li><span class="tick"><svg aria-hidden="true"><use href="#i-check"/></svg></span><span><b>Structured information</b>: schema and page structure that help machines read your business correctly.</span></li>
+          <li><span class="tick"><svg aria-hidden="true"><use href="#i-check"/></svg></span><span><b>Profile Q&amp;A and services</b>: the answer surfaces on your Google profile kept complete and current.</span></li>
+        </ul>
+      </article>
+
+      <article class="svc-detail" id="svc-geo-llm">
+        <div class="head">
+          <span class="num">(04)</span>
+          <div>
+            <h2>GEO &amp; LLM SEO</h2>
+            <p class="lead">Customers increasingly ask ChatGPT, Gemini, Perplexity or Claude &ldquo;who should I use?&rdquo; Generative tools name businesses they can clearly understand and verify. GEO and LLM SEO make yours one of them: clear facts, consistent everywhere, backed by real trust signals.</p>
+            <span class="best-for"><svg aria-hidden="true"><use href="#i-pin"/></svg> Best for local businesses that want to be the answer AI gives</span>
+          </div>
+          <div class="thumb"><img class="photo" src="assets/photo-map-phone.jpg" alt="" width="1200" height="1797" loading="lazy" style="object-position:46% 80%"></div>
+        </div>
+        <ul class="includes">
+          <li><span class="tick"><svg aria-hidden="true"><use href="#i-check"/></svg></span><span><b>AI visibility audit</b>: how tools like ChatGPT, Gemini and Perplexity currently describe (or miss) your business, checked live.</span></li>
+          <li><span class="tick"><svg aria-hidden="true"><use href="#i-check"/></svg></span><span><b>Clear, consistent business facts</b>: name, services, location and offers aligned everywhere AI looks.</span></li>
+          <li><span class="tick"><svg aria-hidden="true"><use href="#i-check"/></svg></span><span><b>Entity clarity</b>: your website and profile describing one unambiguous business, not fragments.</span></li>
+          <li><span class="tick"><svg aria-hidden="true"><use href="#i-check"/></svg></span><span><b>Trust signals</b>: reviews and credible mentions that give AI tools a reason to recommend you.</span></li>
+          <li><span class="tick"><svg aria-hidden="true"><use href="#i-check"/></svg></span><span><b>Rechecks</b>: the same questions asked again after fixes, so you can see what changed.</span></li>
+        </ul>
+      </article>
+
+      <article class="svc-detail" id="svc-audit">
+        <div class="head">
+          <span class="num">(05)</span>
+          <div>
+            <h2>The Visibility Audit</h2>
+            <p class="lead">Not sure which discipline you need most? Start with the audit. I check your Google profile and website live, across Google Search, Maps and AI answers, and give you a plain-English list of what&rsquo;s helping, what&rsquo;s hurting, and what to fix first.</p>
+            <span class="best-for"><svg aria-hidden="true"><use href="#i-pin"/></svg> Best for anyone who wants an honest picture first</span>
+          </div>
+          <div class="thumb"><img class="photo" src="assets/photo-audit-dashboard.jpg" alt="" width="1400" height="935" loading="lazy" style="object-position:66% 42%"></div>
+        </div>
+        <ul class="includes">
+          <li><span class="tick"><svg aria-hidden="true"><use href="#i-check"/></svg></span><span><b>A live check</b> of your profile and website, not a generic automated report.</span></li>
+          <li><span class="tick"><svg aria-hidden="true"><use href="#i-check"/></svg></span><span><b>Verified gaps only</b>: if I can&rsquo;t confirm something, it&rsquo;s marked &ldquo;couldn&rsquo;t verify,&rdquo; never guessed.</span></li>
+          <li><span class="tick"><svg aria-hidden="true"><use href="#i-check"/></svg></span><span><b>Priorities in order</b>: the fixes that matter most, first, in language you don&rsquo;t need a marketing degree to follow.</span></li>
+          <li><span class="tick"><svg aria-hidden="true"><use href="#i-check"/></svg></span><span><b>An honest next step</b>: including if the answer is &ldquo;you&rsquo;re in good shape, keep going.&rdquo;</span></li>
+        </ul>
+        <a class="btn btn-blue" href="#contact" data-nav="contact">Request your audit <span class="chip"><svg aria-hidden="true"><use href="#i-ne"/></svg></span></a>
+      </article>
+
+      <article class="ecom-addon" id="svc-ecom">
+        <span class="label">Also available</span>
+        <h2>Ecommerce support</h2>
+        <p>Yes, ecommerce is a real service here, and it&rsquo;s where AdunbiEcomm started. The brand is mainly Google SEO, AEO, GEO and LLM SEO, and if you sell online I can also help with your store: clearer product listings, store search that helps buyers find what they want, and conversion basics that make it easier to buy, including trust details where buyers hesitate. Just ask when you get in touch.</p>
+        <span class="tags"><span>Product listings</span><span>Store search</span><span>Conversion basics</span></span>
+      </article>
+    </div>
+  </div>
+  <!-- ways to work -->
+  <div class="section">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <span class="label">Ways to work</span>
+          <h2>Start small. Grow when it works.</h2>
+        </div>
+        <p class="side">No prices plucked from thin air. Your audit comes first, then scope and price are agreed with you upfront, before any work starts.</p>
+      </div>
+      <div class="plans reveal">
+        <article class="plan">
+          <div class="plan-top"><h3>The Audit</h3><span class="badge">Start here</span></div>
+          <p class="for">For anyone who wants an honest picture of their visibility before spending on anything.</p>
+          <div class="scope">Live-checked<small>Your Google profile and website, as customers and AI see them</small></div>
+          <a class="btn btn-black" href="#contact" data-nav="contact">Request your audit <span class="chip"><svg aria-hidden="true"><use href="#i-ne"/></svg></span></a>
+          <ul>
+            <li><span class="tick"><svg aria-hidden="true"><use href="#i-check"/></svg></span>Verified gaps only, never guessed</li>
+            <li><span class="tick"><svg aria-hidden="true"><use href="#i-check"/></svg></span>Priorities in order, in plain English</li>
+            <li><span class="tick"><svg aria-hidden="true"><use href="#i-check"/></svg></span>An honest next step, even if it&rsquo;s &ldquo;keep going&rdquo;</li>
+          </ul>
+        </article>
+        <article class="plan dark-card">
+          <div class="plan-top"><h3>Fix &amp; Optimise</h3><span class="badge">After your audit</span></div>
+          <p class="for">For businesses ready to close the gaps the audit found, highest impact first.</p>
+          <div class="scope">Scoped with you<small>Fixed scope and price agreed before work starts</small></div>
+          <div class="plan-btn-spacer" aria-hidden="true"></div>
+          <ul>
+            <li><span class="tick"><svg aria-hidden="true"><use href="#i-check"/></svg></span>Profile and website pages optimised properly</li>
+            <li><span class="tick"><svg aria-hidden="true"><use href="#i-check"/></svg></span>Review system and trust signals in place</li>
+            <li><span class="tick"><svg aria-hidden="true"><use href="#i-check"/></svg></span>Clear updates on what changed, and why</li>
+          </ul>
+        </article>
+        <article class="plan">
+          <div class="plan-top"><h3>Ongoing Growth</h3></div>
+          <p class="for">For businesses that want visibility to keep compounding month after month.</p>
+          <div class="scope">Built around you<small>Reviews, content and search visibility, kept moving</small></div>
+          <a class="btn btn-black" href="#contact" data-nav="contact">Start a conversation <span class="chip"><svg aria-hidden="true"><use href="#i-ne"/></svg></span></a>
+          <ul>
+            <li><span class="tick"><svg aria-hidden="true"><use href="#i-check"/></svg></span>Fresh reviews and answer-ready content</li>
+            <li><span class="tick"><svg aria-hidden="true"><use href="#i-check"/></svg></span>Google, AI answers and website kept consistent</li>
+            <li><span class="tick"><svg aria-hidden="true"><use href="#i-check"/></svg></span>One person who knows your business</li>
+          </ul>
+        </article>
+      </div>
+      <p class="plans-note">Not sure which fits? <a href="#contact" data-nav="contact">Send your business name and link</a>. I&rsquo;ll reply with an honest first look.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= WHY CHOOSE US ================= -->
+<section class="page" id="page-why" aria-label="Why choose us">
+  <div class="wrap">
+    <div class="meta-row mono">
+      <span class="label">Why choose us</span>
+      <span class="mid">(Honest audits / Personal service)</span>
+      <span class="avail">Audits by email</span>
+    </div>
+    <div class="page-hero">
+      <h1>Honest audits. Personal service<span class="sq" aria-hidden="true"></span></h1>
+      <div class="under">
+        <p class="lede">There are bigger agencies. There are cheaper freelancers. Here&rsquo;s why businesses choose to work with Daniel at AdunbiEcomm and stay.</p>
+        <div class="hero-note">
+          <a class="btn btn-blue" href="#contact" data-nav="contact">Start a conversation <span class="chip"><svg aria-hidden="true"><use href="#i-ne"/></svg></span></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="stats reveal" aria-label="AdunbiEcomm in numbers">
+      <article class="stat"><div class="n"><span data-count="40">40</span><em>+</em></div><p>Businesses worked with</p></article>
+      <article class="stat"><div class="n"><span data-count="30">30</span><em>+</em></div><p>Satisfied clients</p></article>
+      <article class="stat"><div class="n"><span data-count="100">100</span><em>%</em></div><p>Live audit</p></article>
+      <article class="stat"><div class="n"><span data-count="4">4</span></div><p>Core disciplines</p></article>
+    </div>
+
+    <div style="padding-bottom:104px">
+      <div class="sec-head reveal">
+        <div>
+          <span class="label">The difference</span>
+          <h2>What working with me is actually like.</h2>
+        </div>
+        <p class="side">No account managers, no hand-offs, no ticket queues. The person who audits your business is the person who fixes it.</p>
+      </div>
+      <div class="reasons reveal">
+        <article class="reason"><span class="idx mono">(01)</span><h3>Verified, not guessed</h3><p>Every audit is checked live against your real profile and website. If something can&rsquo;t be confirmed, I label it &ldquo;couldn&rsquo;t verify&rdquo; instead of dressing a guess up as a finding.</p></article>
+        <article class="reason"><span class="idx mono">(02)</span><h3>You deal with Daniel</h3><p>The person who audits your business is the person who fixes it and answers your messages. That keeps the work personal and accountable.</p></article>
+        <article class="reason"><span class="idx mono">(03)</span><h3>Plain English, always</h3><p>AEO, GEO and LLM SEO are jargon, and that&rsquo;s my problem, not yours. You&rsquo;ll get clear explanations of what I found, what I changed, and why it matters.</p></article>
+        <article class="reason"><span class="idx mono">(04)</span><h3>Customers, not vanity</h3><p>Rankings only matter if they turn into calls, bookings and enquiries. Every fix is chosen for its effect on real customer decisions.</p></article>
+        <article class="reason"><span class="idx mono">(05)</span><h3>Search and AI, together</h3><p>Most providers cover one channel. I connect Google SEO and local SEO with AEO, GEO and LLM SEO, so customers get one consistent picture whether they search Google or ask ChatGPT, Gemini or Perplexity.</p></article>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <span class="label">Side by side</span>
+          <h2>The usual way vs. working with Daniel.</h2>
+        </div>
+      </div>
+      <div class="compare reveal" role="table" aria-label="Comparison">
+        <div class="compare-row compare-head" role="row">
+          <div class="them" role="columnheader">The usual way</div>
+          <div class="us" role="columnheader">With Daniel at AdunbiEcomm</div>
+        </div>
+        <div class="compare-row" role="row"><div class="them">A generic package sold before anyone looks at your business</div><div class="us"><span class="tick"><svg aria-hidden="true"><use href="#i-check"/></svg></span>A live audit first. The plan follows what your business actually needs</div></div>
+        <div class="compare-row" role="row"><div class="them">Automated reports full of unverified &ldquo;errors&rdquo;</div><div class="us"><span class="tick"><svg aria-hidden="true"><use href="#i-check"/></svg></span>Findings checked live, with anything unconfirmed clearly labelled</div></div>
+        <div class="compare-row" role="row"><div class="them">Guarantees of #1 rankings that nobody can honestly make</div><div class="us"><span class="tick"><svg aria-hidden="true"><use href="#i-check"/></svg></span>Honest expectations, and every controllable factor fixed properly</div></div>
+        <div class="compare-row" role="row"><div class="them">Passed between sales, account managers and juniors</div><div class="us"><span class="tick"><svg aria-hidden="true"><use href="#i-check"/></svg></span>One person, Daniel, from first audit to final fix</div></div>
+        <div class="compare-row" role="row"><div class="them">Jargon-heavy reports you can&rsquo;t act on</div><div class="us"><span class="tick"><svg aria-hidden="true"><use href="#i-check"/></svg></span>Plain-English priorities: what to fix, in what order, and why</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" style="padding-top:0">
+    <div class="wrap">
+      <div class="about-grid">
+        <div class="reveal">
+          <span class="label">About Daniel</span>
+          <div class="about-photo" style="margin-top:28px">
+            <img class="photo" src="assets/photo-strategy-whiteboard.jpg" alt="A strategy session around a whiteboard covered in yellow sticky notes" width="1600" height="1067" loading="lazy" style="object-position:76% 50%">
+          </div>
+          <div class="about-cap"><b>Strategy before spend</b><span class="mono">Audit · Fix · Grow</span></div>
+        </div>
+        <div class="about-copy reveal">
+          <p class="statement">Search first. AI-ready. <span class="fade">AdunbiEcomm started in ecommerce, and ecommerce support is still available; today the main work is Google SEO, AEO, GEO and LLM SEO. Being good isn&rsquo;t enough if customers can&rsquo;t find you, or don&rsquo;t trust what they find. Same craft throughout: make the business easy to find, easy to trust, and easy to choose.</span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <span class="label">Straight talk</span>
+          <h2>What I promise, and what I won&rsquo;t.</h2>
+        </div>
+      </div>
+      <div class="promise-grid reveal">
+        <div class="promise yes">
+          <h3>What you can expect</h3>
+          <ul>
+            <li><span class="tick"><svg aria-hidden="true"><use href="#i-check"/></svg></span>A live, honest audit before any work is agreed</li>
+            <li><span class="tick"><svg aria-hidden="true"><use href="#i-check"/></svg></span>Scope and price agreed upfront, with no surprise invoices</li>
+            <li><span class="tick"><svg aria-hidden="true"><use href="#i-check"/></svg></span>Clear updates on what changed and why it matters</li>
+            <li><span class="tick"><svg aria-hidden="true"><use href="#i-check"/></svg></span>Advice that puts your enquiries and sales first</li>
+          </ul>
+        </div>
+        <div class="promise no">
+          <h3>What I won&rsquo;t promise</h3>
+          <ul>
+            <li><span class="cross"><svg aria-hidden="true"><use href="#i-x"/></svg></span>Guaranteed #1 rankings. Nobody controls Google or AI tools</li>
+            <li><span class="cross"><svg aria-hidden="true"><use href="#i-x"/></svg></span>Fake reviews or shortcuts that put your profile at risk</li>
+            <li><span class="cross"><svg aria-hidden="true"><use href="#i-x"/></svg></span>Overnight results. Visibility compounds, it doesn&rsquo;t teleport</li>
+            <li><span class="cross"><svg aria-hidden="true"><use href="#i-x"/></svg></span>A package you don&rsquo;t need, sold to hit a target</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- faq -->
+  <div class="faq-sec section">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <span class="label">Questions</span>
+          <h2>Before you ask.</h2>
+        </div>
+        <p class="side">Straight answers, the same way I&rsquo;ll talk about your business. Anything else, just email me.</p>
+      </div>
+      <div class="faq reveal">
+        <details>
+          <summary>How long does it take to see results?<span class="plus" aria-hidden="true">+</span></summary>
+          <p class="a">Some fixes show up quickly, like a corrected Google profile or clearer service pages. Rankings and AI mentions take longer because Google and AI tools need time to revisit your business and reassess it. Think weeks, not overnight, and the pace depends on your starting point, your competition and how much needs fixing. I will tell you honestly what to expect after the audit, and I will recheck the changes with you rather than promise a date I cannot control.</p>
+        </details>
+        <details>
+          <summary>What types of businesses do you work with?<span class="plus" aria-hidden="true">+</span></summary>
+          <p class="a">Local businesses whose customers search on Google, check Google Maps, or ask tools like ChatGPT, Gemini and Perplexity who to use. That includes clinics and other appointment based businesses, local services, shops and professional firms, and I also support ecommerce sellers. I work remotely, so the work is about how customers find and choose you, not about which city you are in.</p>
+        </details>
+        <details>
+          <summary>Do I need to sign a long term contract?<span class="plus" aria-hidden="true">+</span></summary>
+          <p class="a">No. There is no long term contract and no lock in. We agree the scope and price before any work starts, you see what the audit found and what was fixed, and you only continue if the work is useful to your business.</p>
+        </details>
+        <details>
+          <summary>What happens after the audit?<span class="plus" aria-hidden="true">+</span></summary>
+          <p class="a">You get the findings in plain English: what I checked live, what is helping or hurting your visibility, and what I would fix first and why. If you want me to do the fixes, I will agree the scope and price with you before starting, then recheck your profile, website and AI visibility after the work. If you decide not to go ahead, that is fine too. The audit still leaves you with a clear list of priorities.</p>
+        </details>
+        <details>
+          <summary>Can you guarantee I will rank #1 or get recommended by AI?<span class="plus" aria-hidden="true">+</span></summary>
+          <p class="a">No, and be careful with anyone who promises that. Google, ChatGPT, Gemini, Perplexity and Claude control their own rankings and answers, so nobody can honestly guarantee a #1 spot or an AI recommendation. What I can do is fix everything within your control that influences those results, show you exactly what changed, and recheck how your business appears.</p>
+        </details>
+        <details>
+          <summary>Do you still do ecommerce?<span class="plus" aria-hidden="true">+</span></summary>
+          <p class="a">Yes, I do ecommerce. It&rsquo;s a real service at AdunbiEcomm, and it&rsquo;s where the brand started. The main focus today is Google SEO, AEO, GEO and LLM SEO, and ecommerce support sits alongside that work: clearer product listings, store search that helps buyers find what they want, and conversion basics that make it easier to buy. If you sell online, just ask.</p>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="page" id="page-contact" aria-label="Contact">
+  <div class="wrap">
+    <div class="contact-head">
+      <span class="label">Contact</span>
+      <h1>Contact Daniel<span class="sq" aria-hidden="true"></span></h1>
+      <p>Fill in the form or use the contact details. Either way, your message goes straight to Daniel.</p>
+    </div>
+
+    <div class="contact-grid" style="padding-bottom:110px">
+      <form class="contact-form reveal" id="contactForm" novalidate>
+        <h2>Send a message</h2>
+        <p class="form-sub">Fill this in and press send. Your message goes straight to Daniel.</p>
+        <div class="form-error" id="formError" role="alert"></div>
+        <div class="field">
+          <label for="f-name">Name</label>
+          <input id="f-name" name="name" type="text" autocomplete="name" placeholder="Your name" required aria-describedby="e-name">
+          <span class="error" id="e-name">Please enter your name.</span>
+        </div>
+        <div class="field">
+          <label for="f-email">Email</label>
+          <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="Your email" required aria-describedby="e-email">
+          <span class="error" id="e-email">Please enter a valid email address.</span>
+        </div>
+        <div class="field">
+          <label for="f-message">Message</label>
+          <textarea id="f-message" name="message" placeholder="Your message" required aria-describedby="e-message"></textarea>
+          <span class="error" id="e-message">Please write a short message.</span>
+        </div>
+        <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
+        <button class="btn btn-blue" type="submit" id="contactSubmit">Send message <span class="chip"><svg aria-hidden="true"><use href="#i-ne"/></svg></span></button>
+        <p class="form-note" id="formStatus" role="status">No mail app needed. Daniel replies to the email address you enter.</p>
+      </form>
+
+      <div class="reveal">
+        <div class="email-card">
+          <span class="label on-dark">Contact details</span>
+          <h2 style="margin-top:20px">Reach Daniel directly</h2>
+          <div class="detail-list">
+            <div class="detail-row">
+              <span class="k">Email</span>
+              <a href="mailto:daniel@adunbiecomm.org">daniel@adunbiecomm.org</a>
+            </div>
+            <div class="detail-row">
+              <span class="k">Facebook</span>
+              <a href="https://www.facebook.com/profile.php?id=61595193124782" target="_blank" rel="noopener noreferrer">AdunbiEcomm on Facebook</a>
+            </div>
+            <div class="detail-row">
+              <span class="k">Website</span>
+              <a href="https://adunbiecomm.org/" target="_blank" rel="noopener noreferrer">adunbiecomm.org</a>
+            </div>
+          </div>
+          <div class="email-actions">
+            <a class="btn btn-yellow" href="mailto:daniel@adunbiecomm.org">Write an email <span class="chip"><svg aria-hidden="true"><use href="#i-ne"/></svg></span></a>
+            <button class="btn btn-outline-light" id="copyEmail" type="button">Copy email address <span class="chip"><svg aria-hidden="true"><use href="#i-ne"/></svg></span></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- big CTA (hidden on home and contact pages via JS) -->
+<div class="cta-sec section" id="bigCta">
+  <div class="wrap reveal">
+    <span class="label on-blue">Work with us</span>
+    <h2>Which service would you like to hire us for?</h2>
+    <ul class="cta-services" aria-label="Services you can hire us for">
+      <li>Google SEO</li>
+      <li>AEO</li>
+      <li>GEO</li>
+      <li>LLM SEO</li>
+      <li>Ecommerce</li>
+    </ul>
+    <div class="row">
+      <a class="btn btn-yellow" href="#contact" data-nav="contact">Contact Daniel <span class="chip"><svg aria-hidden="true"><use href="#i-ne"/></svg></span></a>
+      <p class="mail-line">or email <a href="mailto:daniel@adunbiecomm.org">daniel@adunbiecomm.org</a>. Tell us your business name, your link, and which service you are interested in.</p>
+    </div>
+  </div>
+</div>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <a class="foot-logo" href="#home" data-nav="home" aria-label="AdunbiEcomm home">
+          <img src="assets/logo-footer.png" alt="AdunbiEcomm. Get Found. Grow Online." width="984" height="601">
+        </a>
+        <p class="foot-blurb">Get found. Get trusted. Get chosen. Daniel helps local businesses get found on Google and named in AI answers through Google SEO, local SEO, AEO, GEO and LLM SEO.</p>
+        <a class="foot-social" href="https://www.facebook.com/profile.php?id=61595193124782" target="_blank" rel="noopener noreferrer">AdunbiEcomm on Facebook <svg aria-hidden="true"><use href="#i-ne"/></svg></a>
+      </div>
+      <nav aria-label="Footer">
+        <h4>Pages</h4>
+        <ul class="foot-links">
+          <li><a href="#home" data-nav="home">Home</a></li>
+          <li><a href="#services" data-nav="services">Services</a></li>
+          <li><a href="#why-choose-us" data-nav="why">Why Choose Us</a></li>
+          <li><a href="#contact" data-nav="contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h4>Services</h4>
+        <ul class="foot-links">
+          <li><a href="#services" data-goto="services" data-scroll="svc-local">Google Business Profile &amp; Local SEO</a></li>
+          <li><a href="#services" data-goto="services" data-scroll="svc-google-seo">Google SEO</a></li>
+          <li><a href="#services" data-goto="services" data-scroll="svc-aeo">AEO</a></li>
+          <li><a href="#services" data-goto="services" data-scroll="svc-geo-llm">GEO &amp; LLM SEO</a></li>
+          <li><a href="#services" data-goto="services" data-scroll="svc-ecom">Ecommerce support</a></li>
+          <li><a href="mailto:daniel@adunbiecomm.org">daniel@adunbiecomm.org</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-word" aria-hidden="true">adunbi<span>ecomm</span><i>.</i></div>
+    <div class="foot-bottom">
+      <span>&copy; <span id="year">2026</span> AdunbiEcomm. Run by Daniel.</span>
+      <span class="mono">adunbiecomm.org</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+  var PAGES = {
+    "home":    { el:"page-home",    title:"AdunbiEcomm | Google SEO, AEO, GEO & LLM SEO" },
+    "services":{ el:"page-services",title:"Services | AdunbiEcomm" },
+    "why":     { el:"page-why",     title:"Why Choose Us | AdunbiEcomm" },
+    "contact": { el:"page-contact", title:"Contact | AdunbiEcomm" }
+  };
+  var HASH_TO_PAGE = { "home":"home", "services":"services", "why-choose-us":"why", "why":"why", "contact":"contact" };
+  var PAGE_TO_HASH = { "home":"home", "services":"services", "why":"why-choose-us", "contact":"contact" };
+  var current = null;
+  var nav = document.getElementById("mainNav");
+  var burger = document.getElementById("burger");
+  var bigCta = document.getElementById("bigCta");
+
+  function show(page, scrollId){
+    if(!PAGES[page]) page = "home";
+    Object.keys(PAGES).forEach(function(k){
+      document.getElementById(PAGES[k].el).classList.toggle("active", k === page);
+    });
+    document.querySelectorAll("nav.main a[data-nav]").forEach(function(a){
+      if(a.getAttribute("data-nav") === page){ a.setAttribute("aria-current","page"); }
+      else { a.removeAttribute("aria-current"); }
+    });
+    if(bigCta) bigCta.style.display = (page === "contact" || page === "home") ? "none" : "";
+    document.title = PAGES[page].title;
+    current = page;
+    nav.classList.remove("open");
+    burger.setAttribute("aria-expanded","false"); burger.classList.remove("open");
+    burger.setAttribute("aria-label","Open menu");
+    if(scrollId){
+      var target = document.getElementById(scrollId);
+      if(target){
+        requestAnimationFrame(function(){
+          target.scrollIntoView({behavior:"smooth", block:"start"});
+          revealScan();
+        });
+        return;
+      }
+    }
+    window.scrollTo({top:0, left:0, behavior:"instant"});
+    revealScan();
+    if(typeof requestScrollFrame === "function") requestScrollFrame();
+  }
+
+  function go(page, scrollId){
+    var hash = PAGE_TO_HASH[page] || "home";
+    if(location.hash.replace("#","") !== hash){
+      history.pushState(null,"","#"+hash);
+    }
+    show(page, scrollId);
+  }
+
+  document.querySelectorAll("[data-nav]").forEach(function(a){
+    a.addEventListener("click", function(e){
+      e.preventDefault();
+      go(a.getAttribute("data-nav"));
+    });
+  });
+  document.querySelectorAll("[data-goto]").forEach(function(el){
+    el.addEventListener("click", function(e){
+      e.preventDefault();
+      go(el.getAttribute("data-goto"), el.getAttribute("data-scroll"));
+    });
+  });
+
+  window.addEventListener("hashchange", function(){
+    var page = HASH_TO_PAGE[location.hash.replace("#","")] || "home";
+    if(page !== current) show(page);
+  });
+  window.addEventListener("popstate", function(){
+    var page = HASH_TO_PAGE[location.hash.replace("#","")] || "home";
+    show(page);
+  });
+
+  burger.addEventListener("click", function(){
+    var open = nav.classList.toggle("open");
+    burger.classList.toggle("open", open);
+    burger.setAttribute("aria-expanded", open ? "true" : "false");
+    burger.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  });
+  document.addEventListener("click", function(e){
+    if(nav.classList.contains("open") && !nav.contains(e.target) && !burger.contains(e.target)){
+      nav.classList.remove("open");
+      burger.setAttribute("aria-expanded","false"); burger.classList.remove("open");
+    }
+  });
+
+  var io = null;
+  if("IntersectionObserver" in window){
+    io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); }
+      });
+    }, {threshold:0.01, rootMargin:"0px 0px 12% 0px"});
+  }
+  document.querySelectorAll(".svc-detail, .ecom-addon").forEach(function(el){ el.classList.add("reveal"); });
+  function revealScan(){
+    document.querySelectorAll(".page.active .reveal:not(.in), #bigCta .reveal:not(.in)").forEach(function(el){
+      if(io) io.observe(el); else el.classList.add("in");
+    });
+  }
+
+  var toast = document.getElementById("toast");
+  var toastTimer = null;
+  function showToast(html){
+    toast.innerHTML = html;
+    toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove("show"); }, 3200);
+  }
+
+  var copyBtn = document.getElementById("copyEmail");
+  if(copyBtn){
+    copyBtn.addEventListener("click", function(){
+      var email = "daniel@adunbiecomm.org";
+      function done(){ showToast("Copied <span class='y'>" + email + "</span>"); }
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(email).then(done, function(){ fallback(); });
+      } else { fallback(); }
+      function fallback(){
+        var ta = document.createElement("textarea");
+        ta.value = email; ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta); ta.select();
+        try{ document.execCommand("copy"); done(); }
+        catch(e){ showToast("Email Daniel at <span class='y'>" + email + "</span>"); }
+        document.body.removeChild(ta);
+      }
+    });
+  }
+
+  var form = document.getElementById("contactForm");
+  if(form){
+    var fields = {
+      name: document.getElementById("f-name"),
+      email: document.getElementById("f-email"),
+      message: document.getElementById("f-message")
+    };
+    var formError = document.getElementById("formError");
+    function setInvalid(el, invalid){
+      var wrap = el.closest ? el.closest(".field") : el.parentElement;
+      if(wrap) wrap.classList.toggle("invalid", invalid);
+      if(invalid) el.setAttribute("aria-invalid", "true");
+      else el.removeAttribute("aria-invalid");
+      return !invalid;
+    }
+    function validateField(key){
+      var el = fields[key];
+      var value = el.value.trim();
+      var ok = value.length > 0;
+      if(key === "email") ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value);
+      if(key === "message") ok = value.length >= 10;
+      return setInvalid(el, !ok);
+    }
+    Object.keys(fields).forEach(function(key){
+      var el = fields[key];
+      el.addEventListener("input", function(){
+        var wrap = el.closest ? el.closest(".field") : el.parentElement;
+        if(wrap && wrap.classList.contains("invalid")) validateField(key);
+        if(formError) formError.classList.remove("show");
+      });
+      el.addEventListener("change", function(){ validateField(key); });
+      el.addEventListener("blur", function(){ if(el.value.trim()) validateField(key); });
+    });
+    form.addEventListener("submit", function(e){
+      e.preventDefault();
+      var keys = ["name", "email", "message"];
+      var firstInvalid = null;
+      keys.forEach(function(key){
+        if(!validateField(key) && !firstInvalid) firstInvalid = fields[key];
+      });
+      if(firstInvalid){
+        if(formError){
+          formError.textContent = "Please check the highlighted fields, then try again.";
+          formError.classList.add("show");
+        }
+        firstInvalid.focus();
+        return;
+      }
+      if(formError) formError.classList.remove("show");
+      var name = fields.name.value.trim();
+      var email = fields.email.value.trim();
+      var message = fields.message.value.trim();
+      var status = document.getElementById("formStatus");
+      var button = document.getElementById("contactSubmit");
+      var honey = form.querySelector("[name='_honey']");
+      if(honey && honey.value) return;
+      if(button){ button.disabled = true; button.setAttribute("aria-disabled", "true"); }
+      if(status) status.textContent = "Sending your message...";
+      fetch("https://formsubmit.co/ajax/daniel@adunbiecomm.org", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify({
+          name: name,
+          email: email,
+          message: message,
+          _replyto: email,
+          _subject: "Website message from " + name,
+          _template: "table",
+          _captcha: "false",
+          _honey: honey ? honey.value : ""
+        })
+      }).then(function(res){
+        return res.json().catch(function(){ return {}; }).then(function(data){
+          var ok = data && (data.success === true || data.success === "true");
+          if(!res.ok || !ok) throw new Error((data && data.message) || "Send failed");
+          form.reset();
+          if(status) status.textContent = "Message sent. Daniel will reply to your email address.";
+          showToast("Message sent. <span class='y'>Daniel will reply by email</span>");
+        });
+      }).catch(function(){
+        if(status) status.innerHTML = "That did not send. Please email Daniel directly at <a href=\"mailto:daniel@adunbiecomm.org\">daniel@adunbiecomm.org</a>.";
+        if(formError){
+          formError.textContent = "Your message was not sent. Please use the email address below so it reaches Daniel.";
+          formError.classList.add("show");
+        }
+      }).then(function(){
+        if(button){ button.disabled = false; button.removeAttribute("aria-disabled"); }
+      });
+    });
+  }
+
+  /* ---- iOS-inspired motion: glass header, progress, parallax, spotlight ---- */
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var header = document.getElementById("siteHeader");
+  var progress = document.getElementById("scrollProgress");
+  var parallaxImgs = [];
+  var ambientSecs = [];
+  if(!reduceMotion){
+    document.querySelectorAll(".home-strip img, .about-photo img, .contact-photo img, .hero h1 .pill-img img").forEach(function(img){
+      img.classList.add("parallax");
+      parallaxImgs.push(img);
+    });
+    ambientSecs = Array.prototype.slice.call(document.querySelectorAll(".dark, .blue-sec, .cta-sec"));
+  }
+  var ticking = false;
+  function onScrollFrame(){
+    ticking = false;
+    var y = window.scrollY || 0;
+    if(header) header.classList.toggle("scrolled", y > 24);
+    if(progress){
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      progress.style.transform = "scaleX(" + (max > 0 ? Math.min(1, y / max) : 0) + ")";
+    }
+    if(reduceMotion) return;
+    var vh = window.innerHeight;
+    var small = window.innerWidth < 700;
+    parallaxImgs.forEach(function(img){
+      if(!img.offsetParent && img.getBoundingClientRect().height === 0) return;
+      var r = img.parentElement.getBoundingClientRect();
+      if(r.bottom < -80 || r.top > vh + 80) return;
+      var centre = (r.top + r.height / 2 - vh / 2) / vh;
+      var isPill = img.parentElement.classList.contains("pill-img");
+      var limit = isPill ? 7 : 26;
+      var shift = Math.max(-limit, Math.min(limit, centre * (small ? -22 : -44)));
+      img.style.transform = "translate3d(0," + shift.toFixed(1) + "px,0) scale(" + (isPill ? "1.32" : "1.18") + ")";
+    });
+    ambientSecs.forEach(function(sec){
+      var r = sec.getBoundingClientRect();
+      if(r.bottom < 0 || r.top > vh) return;
+      var centre = (r.top + r.height / 2 - vh / 2) / vh;
+      sec.style.setProperty("--py", Math.max(-70, Math.min(70, centre * -90)).toFixed(1) + "px");
+    });
+  }
+  function requestScrollFrame(){
+    if(!ticking){ ticking = true; requestAnimationFrame(onScrollFrame); }
+  }
+  window.addEventListener("scroll", requestScrollFrame, {passive:true});
+  window.addEventListener("resize", requestScrollFrame, {passive:true});
+  requestScrollFrame();
+
+  if(!reduceMotion && window.matchMedia && window.matchMedia("(hover:hover) and (pointer:fine)").matches){
+    var spotTicking = false, spotCard = null, spotX = 0, spotY = 0;
+    document.addEventListener("pointermove", function(e){
+      var card = e.target.closest ? e.target.closest(".pain,.reason,.plan,.step,.promise") : null;
+      if(!card) return;
+      spotCard = card; spotX = e.clientX; spotY = e.clientY;
+      if(!spotTicking){
+        spotTicking = true;
+        requestAnimationFrame(function(){
+          spotTicking = false;
+          if(!spotCard) return;
+          var r = spotCard.getBoundingClientRect();
+          spotCard.style.setProperty("--mx", ((spotX - r.left) / r.width * 100).toFixed(1) + "%");
+          spotCard.style.setProperty("--my", ((spotY - r.top) / r.height * 100).toFixed(1) + "%");
+        });
+      }
+    }, {passive:true});
+  }
+
+  /* ---- count-up stats: animate when the cards scroll into view ---- */
+  var countEls = document.querySelectorAll("[data-count]");
+  if(!reduceMotion && "IntersectionObserver" in window && countEls.length){
+    countEls.forEach(function(el){ el.textContent = "0"; });
+    var countIO = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(!en.isIntersecting) return;
+        countIO.unobserve(en.target);
+        var el = en.target;
+        var target = parseInt(el.getAttribute("data-count"), 10) || 0;
+        var delay = (parseInt(el.getAttribute("data-delay"), 10) || 0);
+        var duration = 1600;
+        var startTime = null;
+        function step(now){
+          if(startTime === null) startTime = now + delay;
+          var p = Math.min(1, Math.max(0, (now - startTime) / duration));
+          var eased = 1 - Math.pow(1 - p, 4);
+          el.textContent = String(Math.round(target * eased));
+          if(p < 1) requestAnimationFrame(step);
+          else el.textContent = String(target);
+        }
+        requestAnimationFrame(step);
+      });
+    }, {threshold:0.1, rootMargin:"0px 0px 12% 0px"});
+    countEls.forEach(function(el, i){
+      el.setAttribute("data-delay", String(i * 130));
+      countIO.observe(el);
+    });
+  }
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  var startPage = HASH_TO_PAGE[location.hash.replace("#","")] || "home";
+  show(startPage);
+})();
+</script>
+</body>
+</html>
